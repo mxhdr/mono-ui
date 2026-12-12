@@ -35,7 +35,8 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 ## Overlays
 - Dialog, Popover, DropdownMenu, Toast: `glass-overlay rounded-card`, 1 layer at a time.
 - Scrim `bg-black/50`. Dialog padding 20px, actions bottom right, primary last.
-- Apply `mono-popup` to the dropdown surface. Fade and scale from 0.965 with 4px travel toward its anchor at rest before opening. Set --mono-y to -4px below the trigger or 4px above it and set --transform-origin to the edge facing the trigger.
+- Apply `mono-popup` only to the inner dropdown surface. Fade with 4px of vertical travel toward the trigger on exit and reverse on entry. Set `--mono-y` to -4px below the trigger or 4px above it. Remove stock zoom and sideways slide effects.
+- Keep positioning on a separate wrapper. Anchor to an unscaled box if the trigger shrinks on press. Keep width and horizontal alignment stable during exit, including when selection changes the label. Check selection, outside clicks, Escape and rapid toggles for drift. If surrounding content also moves, check scrollbar compensation when scroll lock changes.
 - Use `mono-modal` for a centered dialog and `mono-scrim` for its backdrop. Fade the dialog from 0.97 scale and 6px below center over 160ms. Fade the entire backdrop evenly over the same 160ms, starting immediately with the dialog. Keep centering and portal positioning on a separate wrapper.
 
 ## Motion and mounting

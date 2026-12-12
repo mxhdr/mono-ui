@@ -244,9 +244,9 @@ tr.mono-row { background-color: transparent; }
 @media (prefers-reduced-motion: no-preference) {
   .mono-collapse { transition: inline-size 220ms ease-in-out; }
   .mono-popup {
-    --mono-scale: .965;
+    --mono-scale: 1;
+    --mono-x: 0px;
     --mono-y: -4px;
-    transform-origin: var(--transform-origin, top center);
   }
   .mono-modal { --mono-scale: .97; --mono-y: 6px; }
   .mono-modal, .mono-scrim { --mono-duration: 160ms; }
