@@ -79,6 +79,12 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 - Keep a dismissible modal backdrop in place through the closing click so it cannot activate content underneath. For transient menus, avoid replaying events and accidental activations. Allow intentional field focus changes. Escape returns focus to the opener without scrolling.
 - Prefer browser or router scroll restoration. For custom scrollers, save position per history entry and container before leaving. Restore on Back or Forward after content is ready. For changing or virtualized lists use a stable item key and offset. Stop if the user scrolls. Avoid double restoration. Preserve the underlying offset across overlays, respect fragment targets and start genuinely new views at the top.
 
+## Repeated input and cancellation
+- Keep reversible controls responsive during transitions. Use functional state updates or the primitive’s current state. Accept distinct presses without debouncing. Ignore held-key auto-repeat on single toggles while keeping arrow navigation and typing intact.
+- Restore focus before making a focused region inert. Rapidly open another layer while the first closes. Old completion handlers must not steal focus, unlock the wrong layer or remove the new panel.
+- For a single submission, guard against reentry synchronously before awaiting work. Release the guard on failure and support retry. For replaceable reads, abort superseded requests or ignore stale results including errors and cleanup. Clear delayed indicators on unmount.
+- Cancel a drag on pointer cancellation or lost capture. Check rapid switches between targets, Escape during dismissal and release outside the starting control.
+
 ## Reordering
 - Use `mono-handle` on a dedicated drag handle. Start dragging after a small movement threshold. Keep the source space reserved. Mark only valid destinations with `mono-drop` and data-drop="inside", "before" or "after". Use a positioned item wrapper for insertion lines.
 - Reorder by stable IDs. Animate displaced items from their previous positions with `mono-reorder` or the drag library's transform transition. Keep the dragged item attached to the pointer without easing. Avoid simultaneous transforms on the same node. Disable movement for reduced motion.
