@@ -225,7 +225,7 @@ tr.mono-row:is(:hover, :focus-within) > * {
 }
 
 /* Separate the rounded highlight from any straight separators. */
-.mono-table { border-collapse: separate; border-spacing: 0 2px; }
+.mono-table { border-collapse: separate; border-spacing: 0 6px; }
 .mono-list { display: grid; row-gap: 2px; }
 tr.mono-row, tr.mono-row > *, .mono-row:not(tr) {
   border: 0;

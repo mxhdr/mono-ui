@@ -42,7 +42,7 @@ Resolve resource paths relative to this SKILL.md. Read only the files relevant t
 | Focus | Use `mono-field` for inputs and dropdown triggers. Share one 1px inset stroke and 150ms ease-out transition across search, text fields and dropdowns. Use `--control-stroke` (dark gray in dark mode, near-black in light). Activate fields on focus and `mono-trigger` only while expanded. Keep keyboard focus distinct. |
 | Dropdowns | Use a styled Base UI Select for values or DropdownMenu for actions. Style the open popup and every item. Never leave a browser-native picker. |
 | Errors | Group the message and recovery action with 12px of space. Center them vertically side by side, then stack and left-align when space runs out. |
-| Rows | Use `mono-row` on list items or body rows. Leave a 2px vertical gap between adjacent rows. Fade one uniform, full-height fill in and out. Keep all four corners clean, with no partial edge strokes. |
+| Rows | Use `mono-row` on list items or body rows. Leave 6px between table rows and 2px between list items. Fade one uniform, full-height fill in and out. Keep all four corners clean, with no partial edge strokes. |
 | Motion | Keep 150ms color and press transitions. Animate both opening and closing of dropdowns, dialogs and collapsible panels. Use a 190ms modal entrance. Fade only incoming page content. Use the motion classes in `assets/theme.css` and lifecycle guidance in `references/components.md`. Respect reduced motion. |
 | Mobile fields | Keep placeholders at 14px equivalent and editable text at 16px on touch devices. |
 
