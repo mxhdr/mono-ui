@@ -73,7 +73,21 @@
   --chart-5: #444444;
 }
 
-:root { --control-stroke: var(--ring); }
+:root {
+  --control-stroke: var(--ring);
+  --motion-feedback: 150ms;
+  --motion-page: 150ms;
+  --motion-dialog: 160ms;
+  --motion-exit: 160ms;
+  --motion-popup: 200ms;
+  --motion-panel: 220ms;
+  --ease-enter: ease-out;
+  --ease-exit: ease-in;
+  --ease-panel: ease-in-out;
+  --disabled-opacity: .5;
+}
+@custom-variant mono-enabled (&:not(:disabled, [aria-disabled="true"], [data-disabled]));
+
 .dark { --control-stroke: #606060; }
 
 @theme inline {
@@ -132,6 +146,9 @@
 }
 
 @layer base {
+  html { scrollbar-gutter: stable; }
+  :where(a[href], button, summary, select, input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]), [role="button"], [role="tab"], [role="switch"], [role="link"], [role="menuitem"], [role="option"], .mono-option) { cursor: pointer; }
+  :where(textarea, [contenteditable="true"]) { cursor: text; }
   * { border-color: var(--border); }
   body {
     background: var(--background);
@@ -159,8 +176,8 @@ svg[data-component="Octicon"] {
 }
 
 .mono-press, .mono-pill, .mono-field {
-  transition: scale 150ms ease-out, background-color 150ms ease-out,
-    color 150ms ease-out, opacity 150ms ease-out, box-shadow 150ms ease-out;
+  transition: scale var(--motion-feedback) var(--ease-enter), background-color var(--motion-feedback) var(--ease-enter),
+    color var(--motion-feedback) var(--ease-enter), opacity var(--motion-feedback) var(--ease-enter), box-shadow var(--motion-feedback) var(--ease-enter);
 }
 .mono-press { transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
@@ -199,7 +216,7 @@ svg[data-component="Octicon"] {
 }
 
 .mono-option, .mono-row:not(tr), tr.mono-row > * {
-  transition: background-color 150ms ease-out;
+  transition: background-color var(--motion-feedback) var(--ease-enter);
 }
 .mono-option, .mono-row:not(tr) { border-radius: var(--radius); }
 tr.mono-row > :first-child {
@@ -210,10 +227,76 @@ tr.mono-row > :last-child {
   border-start-end-radius: var(--radius);
   border-end-end-radius: var(--radius);
 }
-.mono-option:not([data-disabled]):is(:hover, [data-highlighted], :focus-visible),
-.mono-row:not(tr):is(:hover, :focus-within),
-tr.mono-row:is(:hover, :focus-within) > * {
+@media (hover: hover) and (pointer: fine) {
+  .mono-option:not([data-disabled], [aria-disabled="true"], :disabled):hover,
+  .mono-row:not(tr):not([aria-disabled="true"], [data-disabled]):hover,
+  tr.mono-row:not([aria-disabled="true"], [data-disabled]):hover > * {
+    background-color: var(--glass-hover);
+  }
+}
+.mono-option:not([data-disabled], [aria-disabled="true"], :disabled):is([data-highlighted], :focus-visible, :active),
+.mono-row:not(tr):not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has(:focus-visible)),
+tr.mono-row:not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has(:focus-visible)) > * {
   background-color: var(--glass-hover);
+}
+
+:is(.mono-press, .mono-field, .mono-option, .mono-row, .mono-native, button, input, textarea, select):is(:disabled, [aria-disabled="true"], [data-disabled]) {
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity);
+}
+@media (pointer: coarse) {
+  .mono-press, .mono-option { -webkit-tap-highlight-color: transparent; }
+  .mono-press:not(:disabled, [aria-disabled="true"], [data-disabled]):active { opacity: .8; }
+}
+.mono-cluster { display: inline-flex; align-items: center; gap: 8px; min-inline-size: 0; }
+.mono-number { font-variant-numeric: tabular-nums; text-align: end; }
+.mono-table :is(th, td) { vertical-align: middle; }
+.mono-wrap { min-inline-size: 0; overflow-wrap: anywhere; }
+.mono-ellipsis { min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mono-menu {
+  max-inline-size: min(100vw - 16px, var(--available-width, 100vw));
+  max-block-size: min(100dvh - 16px, var(--available-height, 100dvh));
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+/* Keep native affordances and keyboard behavior. */
+input.mono-native {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--foreground);
+  font-family: inherit;
+  accent-color: var(--primary);
+}
+input.mono-native:is([type="number"], [type="date"], [type="time"]) { font-variant-numeric: tabular-nums; }
+input.mono-native::-webkit-calendar-picker-indicator { cursor: inherit; }
+input.mono-native:enabled::-webkit-calendar-picker-indicator { cursor: pointer; }
+input.mono-native:enabled::-webkit-inner-spin-button { cursor: pointer; }
+input.mono-native[type="file"] { overflow: hidden; text-overflow: ellipsis; }
+input.mono-native::file-selector-button {
+  margin-inline-end: 8px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font: inherit;
+  cursor: inherit;
+  transition: background-color var(--motion-feedback) var(--ease-enter);
+}
+input.mono-native:enabled::file-selector-button { cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  input.mono-native:enabled::file-selector-button:hover { background: var(--accent); }
+}
+@media (forced-colors: none) {
+  :is(input.mono-field, .mono-field input, input.mono-native):is(:autofill, :-webkit-autofill) {
+    -webkit-text-fill-color: var(--foreground);
+    caret-color: var(--foreground);
+    box-shadow: inset 0 0 0 1px var(--autofill-edge, var(--line)), inset 0 0 0 100vmax var(--raised);
+  }
+  input:is(.mono-field, .mono-native):focus { --autofill-edge: var(--control-stroke); }
+  .mono-field input:not(.mono-field) { --autofill-edge: transparent; }
 }
 
 /* Keep hint size independent of touch input size. */
@@ -242,19 +325,19 @@ tr.mono-row { background-color: transparent; }
 }
 .mono-collapse[data-state="closed"] { inline-size: var(--mono-rail, 0px); }
 @media (prefers-reduced-motion: no-preference) {
-  .mono-collapse { transition: inline-size 220ms ease-in-out; }
+  .mono-collapse { transition: inline-size var(--motion-panel) var(--ease-panel); }
   .mono-popup {
     --mono-scale: 1;
     --mono-x: 0px;
     --mono-y: -4px;
   }
   .mono-modal { --mono-scale: .97; --mono-y: 6px; }
-  .mono-modal, .mono-scrim { --mono-duration: 160ms; }
-  .mono-drawer { --mono-x: -100%; --mono-duration: 220ms; }
+  .mono-modal, .mono-scrim { --mono-duration: var(--motion-dialog); }
+  .mono-drawer { --mono-x: -100%; --mono-duration: var(--motion-panel); }
   :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer) {
     transition-property: opacity, scale, translate;
-    transition-duration: var(--mono-duration, 200ms);
-    transition-timing-function: ease-out;
+    transition-duration: var(--mono-duration, var(--motion-popup));
+    transition-timing-function: var(--ease-enter);
     opacity: 1;
     scale: 1;
     translate: 0 0;
@@ -265,8 +348,8 @@ tr.mono-row { background-color: transparent; }
     translate: var(--mono-x, 0px) var(--mono-y, 0px);
   }
   :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer):is([data-ending-style], [data-state="closed"]) {
-    transition-duration: 160ms;
-    transition-timing-function: ease-in;
+    transition-duration: var(--motion-exit);
+    transition-timing-function: var(--ease-exit);
   }
   @starting-style {
     :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer) {
@@ -275,7 +358,7 @@ tr.mono-row { background-color: transparent; }
       translate: var(--mono-x, 0px) var(--mono-y, 0px);
     }
   }
-  .mono-page { animation: mono-arrive 150ms ease-out; }
+  .mono-page { animation: mono-arrive var(--motion-page) var(--ease-enter); }
   @keyframes mono-arrive { from { opacity: .72; } to { opacity: 1; } }
 }
 @media (prefers-reduced-motion: reduce) {

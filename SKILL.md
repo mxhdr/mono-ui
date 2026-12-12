@@ -43,7 +43,11 @@ Resolve resource paths relative to this SKILL.md. Read only the files relevant t
 | Dropdowns | Use a styled Base UI Select for values or DropdownMenu for actions. Style the popup and every item. Fade with 4px vertical travel only. Keep width and horizontal position steady through dismissal. Never leave a browser-native picker. |
 | Errors | Group the message and recovery action with 12px of space. Center them vertically side by side, then stack and left-align when space runs out. |
 | Rows | Use `mono-row` on list items or body rows. Leave 6px between table rows and 2px between list items. Fade one uniform, full-height fill in and out. Keep all four corners clean, with no partial edge strokes. |
-| Motion | Keep 150ms color and press transitions. Animate both opening and closing of dropdowns, dialogs and collapsible panels. Use a 160ms modal entrance with a simultaneous 160ms backdrop fade. Fade only incoming page content. Use the motion classes in `assets/theme.css` and lifecycle guidance in `references/components.md`. Respect reduced motion. |
+| Input | Match cursors to actions. Give touch its own pressed feedback. Disable activation and hover together. Follow the input guidance in `references/components.md`. |
+| Alignment | Center icon, label and badge groups optically. Align numeric columns with tabular digits. |
+| Stability | Reserve scroll gutters and loading space, match fallback font metrics and allow long content to wrap. Prevent unintended movement on overlay open and close. |
+| Menus and fields | Use the same surface and item treatments for context menus. Adapt native controls and autofill to each theme while keeping platform behavior. |
+| Motion | Use the shared `--motion-*` and `--ease-*` tokens in `assets/theme.css`. Keep 150ms color and press transitions. Animate both opening and closing of dropdowns, dialogs and collapsible panels. Use a 160ms modal entrance with a simultaneous 160ms backdrop fade. Fade only incoming page content. Use the motion classes in `assets/theme.css` and lifecycle guidance in `references/components.md`. Respect reduced motion. |
 | Mobile fields | Keep placeholders at 14px equivalent and editable text at 16px on touch devices. |
 
 ## Never
@@ -69,6 +73,7 @@ These read as machine-made. Full list with fixes in `references/slop.md`.
 6. Check that the entire button scales smoothly as one unit on press and release. Force a failure and check recovery spacing with wrapped text at both widths.
 7. Inspect panel and popup motion in both directions, including quick reversals. Check the incoming page fade, mobile search placeholder, and all four row corners mid-hover and at rest in both themes.
 8. Check icon joins at 100% in both themes on 1x and 2x displays when available. Inspect suspect shapes at high zoom for protruding ends.
-9. Confirm loading, empty, error and long-content states exist.
+9. Check disabled and loading behavior with pointer and keyboard. Tap then scroll on touch. Check context menus near viewport edges and native controls in both themes where applicable.
+10. Try long content and 200% zoom. Check for layout shifts during font load, scrollbar changes and overlay dismissal. Confirm loading, empty and error states.
 
 In the final report, state the assumptions you made and anything you could not verify.

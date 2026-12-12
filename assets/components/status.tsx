@@ -13,7 +13,7 @@ const tones: Record<Tone, { icon: typeof CheckCircleIcon; className: string }> =
 export function Status({ tone, children }: { tone: Tone; children: React.ReactNode }) {
   const { icon: Icon, className } = tones[tone];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap align-middle text-[13px] font-medium", className)}>
+    <span className={cn("inline-flex items-center gap-1.5 mono-wrap align-middle leading-5 text-[13px] font-medium", className)}>
       <Icon aria-hidden size={16} className="block shrink-0" />
       {children}
     </span>

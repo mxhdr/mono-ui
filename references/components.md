@@ -2,6 +2,18 @@
 
 Adapt these recipes to the project’s own primitives. For shadcn with Base UI, add missing components as needed with `npx shadcn@latest add <name>`. They inherit the tokens; apply these changes. Base UI composes with the `render` prop, not `asChild`.
 
+## Input and layout
+- Use a pointer for enabled actions, text cursor for editable text, grab/grabbing for draggable handles and the correct resize axis on splitters. Plain rows keep the default cursor. Match the cursor to the clickable area.
+- Prefer native disabled attributes. For custom controls guard click, Enter, Space and any shortcuts in logic. ARIA alone does not prevent activation. Apply the disabled treatment once on the control, with `--disabled-opacity` and a not-allowed cursor. Keep explanations readable outside it. Use `mono-enabled:hover:*` in the Tailwind theme. Preserve focus for temporary loading states and reserve the original label width.
+- Only apply hover styling on hover-capable pointers. On hybrid devices use the primitive's pointer type to clear hover after touch. Suppress tap flash only on controls with visible pressed feedback. Keep touch targets at least 44px, allow zoom and leave text selection intact.
+- Use `mono-cluster` for icon-label pairs. Compare the visual centers of glyphs, badges, digits and text at actual size. Adjust shared line height, padding or icon choice before adding offsets. Use `mono-number` on numeric headers and values.
+- Reserve a stable scrollbar gutter on the scrolling container. Avoid double compensation by scroll-lock libraries. Compare the position of persistent content before opening and after closing overlays. Use font metric adjustment or a matched fallback for web fonts. Reserve image dimensions and keep skeletons and pending actions the same size as their content.
+- Give flex and grid children room to shrink with min-width: 0 and minmax(0, 1fr). Wrap action groups and use `mono-wrap` for long text. Use `mono-ellipsis` only for secondary labels with a keyboard and touch accessible way to see the full value. Keep important identifiers and errors readable. Contain wide tables in a local scroll region.
+
+## Native fields
+- Add `mono-native` to date, time, number and file inputs. Combine with `mono-field glass` for text-like fields. Use the theme's color-scheme for the system picker and number arrows. Keep locale, keyboard entry, step and validation behavior. Preserve the file selector and selected filename. Provide a wrapping filename summary for long names.
+- Check autofill text, caret, fill and inset focus stroke together. Keep forced-color support. Browser-owned panels and file dialogs may retain system styling. Avoid hiding native affordances or using long transitions to conceal autofill.
+
 ## Forms
 - `Field`, `FieldLabel`, `FieldDescription`, `FieldError`. Visible label above every control; a placeholder is an example, not a label.
 - Inputs including search use `glass mono-field h-9 rounded-full px-4`. Textareas use `glass mono-field rounded-card p-3`. For grouped fields put the stroke on the wrapper alone and use a transparent, borderless input. Remove conflicting default rings, shadows and focus borders. Keep visible keyboard focus on independent child buttons.
@@ -26,6 +38,10 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 - Use the same `--control-stroke` token as search and text fields. Remove competing stock focus borders, rings and shadows. Keep the idle stroke after selection, outside dismissal and Escape, even when focus returns. Preserve the separate keyboard focus cue. Avoid forced blur and timers. For editable comboboxes keep text focus on the input and popup state on the disclosure button.
 - Apply `glass-overlay mono-popup rounded-card p-1` to the popup, at least trigger width with a 4px gap. Replace default item fills with `mono-option rounded-inner px-3 py-2`. Reserve space for a check on the selected value. Preserve disabled states, arrow navigation, typeahead, Enter, Escape and focus return. Inspect the open popup in both themes.
 
+## Context menus
+- Use an accessible ContextMenu primitive for contextual actions. Match dropdowns with `mono-menu mono-popup glass-overlay rounded-card p-1` and `mono-option rounded-inner px-3 py-2`. Align checks, labels, shortcuts and submenu arrows. Respect disabled states and retain a visible keyboard highlight.
+- Support right-click, Shift+F10 or the menu key, arrows, Enter and Escape with focus return. Provide an accessible visible action trigger for touch and keyboard. Preserve browser menus on editable text, links and ordinary content. Use collision detection with an 8px viewport inset. Flip submenus at edges and allow long menus to scroll.
+
 ## Tables
 - Sit directly on a surface, no outer box inside a Panel. 44px rows, spacing or straight inset dividers, no zebra, no vertical lines.
 - Header: 12px, medium, muted, sentence case. Numbers right-aligned and `tabular-nums`.
@@ -40,6 +56,7 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 - Use `mono-modal` for a centered dialog and `mono-scrim` for its backdrop. Fade the dialog from 0.97 scale and 6px below center over 160ms. Fade the entire backdrop evenly over the same 160ms, starting immediately with the dialog. Keep centering and portal positioning on a separate wrapper.
 
 ## Motion and mounting
+- Reuse `--motion-feedback` for press, hover and focus, `--motion-page` for route content, `--motion-dialog` for dialogs and backdrops, `--motion-popup` for menus, `--motion-panel` for panels and `--motion-exit` for overlay exits. Use the corresponding enter, exit or panel easing token. Map these roles to existing project tokens when available. Honor reduced motion.
 - Use one motion layer per surface. Remove conflicting stock animations. Map the primitive’s starting and ending attributes or data-state="closed" onto the animated node. Keep it mounted through exit using the primitive’s presence support or wait for its transitions to finish before unmounting. Handle interruptions, reduced motion and zero-duration exits. Avoid immediate display:none, fixed timers and delayed navigation.
 - Use `mono-collapse` on a persistent, nonshrinking in-flow panel. Set --mono-size to its expanded width and --mono-rail to the collapsed width (default zero). Toggle data-state between open and closed. Keep inner content at a fixed width to avoid text reflow. Use `mono-drawer` for an overlay panel instead, with --mono-x set to -100% on the left or 100% on the right. Restore focus and make hidden content inert.
 - Apply `mono-page` to newly mounted route content only. Keep persistent controls stationary. Skip initial load, filtering, typing and ordinary rerenders. Use a single 150ms opacity fade with no translation or navigation delay.

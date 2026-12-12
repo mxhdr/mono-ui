@@ -4,14 +4,14 @@ import { SyncIcon } from "@primer/octicons-react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full text-[13px] font-medium leading-5 mono-press [&_svg]:block data-disabled:cursor-default data-disabled:opacity-50 [&_svg]:shrink-0",
+  "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full text-[13px] font-medium leading-5 mono-press [&_svg]:block [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground focus-visible:outline-primary-foreground shadow-[inset_0_0_0_1px_rgb(128_128_128/0.25)] hover:bg-primary/90",
-        secondary: "glass text-foreground hover:bg-(--glass-hover)",
-        ghost: "text-muted-foreground hover:bg-(--glass-hover) hover:text-foreground",
-        destructive: "glass text-destructive hover:bg-destructive/10",
+        default: "bg-primary text-primary-foreground focus-visible:outline-primary-foreground shadow-[inset_0_0_0_1px_rgb(128_128_128/0.25)] mono-enabled:hover:bg-primary/90",
+        secondary: "glass text-foreground mono-enabled:hover:bg-(--glass-hover)",
+        ghost: "text-muted-foreground mono-enabled:hover:bg-(--glass-hover) mono-enabled:hover:text-foreground",
+        destructive: "glass text-destructive mono-enabled:hover:bg-destructive/10",
         link: "h-auto! px-0! text-foreground underline underline-offset-4",
       },
       size: {
@@ -39,8 +39,8 @@ export function Button({ className, variant, size, loading = false, disabled, ch
       aria-busy={loading || undefined}
       {...props}
     >
-      {loading && <SyncIcon aria-hidden size={16} className="animate-spin" />}
-      {children}
+      {loading && <SyncIcon aria-hidden size={16} className="absolute animate-spin" />}
+      <span className={cn("mono-cluster", loading && "opacity-0")}>{children}</span>
     </ButtonPrimitive>
   );
 }
