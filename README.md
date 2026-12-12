@@ -1,24 +1,34 @@
 # mono-ui
 
-A Codex skill for building quiet, monochrome interfaces.
+A Codex skill for designing and reviewing monochrome web interfaces.
 
-I made this because I kept asking for the same fixes. Take out the gradient. Give the rows some room. Style the menu that opens when I click the button. Make the button stop bouncing.
+If you swapped out the logo and the headings, could you tell what the product does?
 
-![The same file list in dark and light mode, with a hovered row on the left and an open filter menu on the right](preview.png)
+AI-generated interfaces often look finished before anyone has decided what belongs on the screen. `mono-ui` asks Codex to start with the task, choose a layout around it, and check the result in a browser.
 
-## What changes
+![The same controls in dark and light mode, showing a hovered row and an open menu](preview.png)
 
-Ask for a file browser and the files should be the first thing you see. Search and filtering belong close to the list. A row of storage stats can wait until someone asks for it.
+## Questions worth asking about an AI-generated interface
 
-That decision matters more than the shade of gray. The skill asks Codex to figure out what someone came to do before it picks a layout. It also gives Codex a [review checklist](references/slop.md) for the things that tend to sneak back in, like invented stats, repeated headings, nested cards and buttons that go nowhere.
+### Why does every screen look the same?
 
-A few details I care about:
+A large headline, a row of numbers and three matching cards can fit almost any prompt. Which of them helps someone do the thing they came here for? The skill asks Codex to put that task first and leave out sections it can't justify.
 
-- **Color.** Neutral grays, a near-black background and subtle changes in brightness between surfaces. Color carries meaning, like a failed action.
-- **Motion.** A button shrinks 2% while held. A dialog fades in with a 6px lift. Reduced motion is respected.
-- **Focus.** Search and dropdowns share a thin inset stroke. Closing a menu clears the open state, even when focus returns to the button. Keyboard focus stays visible.
-- **Icons.** [Octicons](https://primer.style/octicons/design-guidelines/) have separate drawings for 16px and 24px. The skill uses the small drawing in controls and keeps its original paths. Check line weight and joins at 100% zoom, where people actually use the controls.
-- **The awkward cases.** What happens when a name wraps, a search finds nothing, or a request fails? The skill asks Codex to check those states on narrow and wide screens.
+### Where should I look first?
+
+Give every section a border, an icon and a prominent button and they all compete for attention. The skill uses type, spacing and a restrained grayscale palette to show which information belongs together and which action matters most.
+
+### Would the copy still work with real data?
+
+A made-up percentage can make a layout feel complete. A heading and a subtitle can say the same thing twice. The [review checklist](references/slop.md) calls out invented claims, unlabeled sample data and copy that takes up space without helping anyone decide what to do.
+
+### What happens after the first click?
+
+A screenshot can hide a lot. Does the action work? Can someone finish it with a keyboard? If the request fails, is there a clear way to try again? The skill asks Codex to walk through those interactions and check loading, empty and error states.
+
+### Does it hold up outside the preview?
+
+Try the longest name in the list. Open a menu near the edge of a narrow screen. Switch themes and check whether you can still see keyboard focus. These are the kinds of checks the skill asks for before calling the work done.
 
 ## Install in Codex
 
@@ -28,9 +38,9 @@ Clone the repo into your [personal skills directory](https://learn.chatgpt.com/d
 git clone https://github.com/mxhdr/mono-ui.git "$HOME/.agents/skills/mono-ui"
 ```
 
-For a single project, use `.agents/skills/mono-ui` inside that project instead. Pick one location. Start a new Codex session and try a prompt like this:
+For a single project, use `.agents/skills/mono-ui` inside that project instead. Pick one location. Start a new Codex session and try a review prompt.
 
-> Use $mono-ui to build a file picker. I need to search by name, filter by type and select several files with the keyboard.
+> Use $mono-ui to review this interface. What looks like it came from a template? Which parts get in the way of the main task? Show me the three changes that would help most and explain why.
 
 Codex can also pick the skill from its description. To make it the default for a project, add this line to the project's `AGENTS.md`:
 
@@ -48,4 +58,4 @@ There's also a small source check. Run it from your project with Node 22.18+ and
 node "$HOME/.agents/skills/mono-ui/scripts/audit.ts" src
 ```
 
-It can flag a hardcoded color or an empty link. It can't tell whether the menu feels right when you close it. That's why the skill also asks for a browser check.
+It can flag a hardcoded color or an empty link. It can't tell whether a person can find the next step. That's why the skill also asks for a browser check.
