@@ -43,7 +43,7 @@ Resolve resource paths relative to this SKILL.md. Read only the files relevant t
 | Dropdowns | Use a styled Base UI Select for values or DropdownMenu for actions. Style the open popup and every item. Never leave a browser-native picker. |
 | Errors | Group the message and recovery action with 12px of space. Center them vertically side by side, then stack and left-align when space runs out. |
 | Rows | Use `mono-row` on list items or body rows. Leave 6px between table rows and 2px between list items. Fade one uniform, full-height fill in and out. Keep all four corners clean, with no partial edge strokes. |
-| Motion | Keep 150ms color and press transitions. Animate both opening and closing of dropdowns, dialogs and collapsible panels. Use a 190ms modal entrance. Fade only incoming page content. Use the motion classes in `assets/theme.css` and lifecycle guidance in `references/components.md`. Respect reduced motion. |
+| Motion | Keep 150ms color and press transitions. Animate both opening and closing of dropdowns, dialogs and collapsible panels. Use a 160ms modal entrance with a simultaneous 160ms backdrop fade. Fade only incoming page content. Use the motion classes in `assets/theme.css` and lifecycle guidance in `references/components.md`. Respect reduced motion. |
 | Mobile fields | Keep placeholders at 14px equivalent and editable text at 16px on touch devices. |
 
 ## Never

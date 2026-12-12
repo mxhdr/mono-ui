@@ -36,7 +36,7 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 - Dialog, Popover, DropdownMenu, Toast: `glass-overlay rounded-card`, 1 layer at a time.
 - Scrim `bg-black/50`. Dialog padding 20px, actions bottom right, primary last.
 - Apply `mono-popup` to the dropdown surface. Fade and scale from 0.965 with 4px travel toward its anchor at rest before opening. Set --mono-y to -4px below the trigger or 4px above it and set --transform-origin to the edge facing the trigger.
-- Use `mono-modal` for a centered dialog and `mono-scrim` for its backdrop. Fade the dialog from 0.97 scale and 6px below center over 190ms. Keep centering and portal positioning on a separate wrapper.
+- Use `mono-modal` for a centered dialog and `mono-scrim` for its backdrop. Fade the dialog from 0.97 scale and 6px below center over 160ms. Fade the entire backdrop evenly over the same 160ms, starting immediately with the dialog. Keep centering and portal positioning on a separate wrapper.
 
 ## Motion and mounting
 - Use one motion layer per surface. Remove conflicting stock animations. Map the primitive’s starting and ending attributes or data-state="closed" onto the animated node. Keep it mounted through exit using the primitive’s presence support or wait for its transitions to finish before unmounting. Handle interruptions, reduced motion and zero-duration exits. Avoid immediate display:none, fixed timers and delayed navigation.

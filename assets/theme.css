@@ -248,7 +248,8 @@ tr.mono-row { background-color: transparent; }
     --mono-y: -4px;
     transform-origin: var(--transform-origin, top center);
   }
-  .mono-modal { --mono-scale: .97; --mono-y: 6px; --mono-duration: 190ms; }
+  .mono-modal { --mono-scale: .97; --mono-y: 6px; }
+  .mono-modal, .mono-scrim { --mono-duration: 160ms; }
   .mono-drawer { --mono-x: -100%; --mono-duration: 220ms; }
   :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer) {
     transition-property: opacity, scale, translate;
