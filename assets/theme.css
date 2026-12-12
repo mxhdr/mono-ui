@@ -478,3 +478,33 @@ tr.mono-row { background-color: transparent; }
 @media (prefers-reduced-motion: no-preference) {
   .mono-reorder { transition: transform var(--motion-feedback) var(--ease-enter); }
 }
+
+/* Inline expansion. Keep padding inside the clipping child so closed height is zero. */
+.mono-table.mono-expandable { width: 100%; table-layout: fixed; }
+.mono-table.mono-expandable tbody > tr > :is(th, td) { vertical-align: top; }
+.mono-disclosure-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  text-align: start;
+  vertical-align: top;
+}
+.mono-chevron { rotate: 0deg; }
+.mono-disclosure-trigger[aria-expanded="true"] .mono-chevron { rotate: 90deg; }
+.mono-disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.mono-disclosure[data-state="open"] { grid-template-rows: 1fr; opacity: 1; }
+.mono-disclosure-clip { min-block-size: 0; min-inline-size: 0; overflow: hidden; }
+.mono-disclosure-body { padding-block: 2px 10px; padding-inline-start: 24px; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .mono-disclosure { transition: grid-template-rows var(--motion-popup) var(--ease-panel), opacity var(--motion-popup) var(--ease-panel); }
+  .mono-chevron { transition: rotate var(--motion-popup) var(--ease-panel); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mono-disclosure, .mono-chevron { transition-property: none; }
+}

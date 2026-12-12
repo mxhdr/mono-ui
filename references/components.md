@@ -13,8 +13,14 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 ## Responsive layout and disclosure
 - Rank the primary task, supporting context and occasional actions before choosing a breakpoint. Keep the first two visible. Move optional details into a labeled disclosure or overflow menu when space runs out. Keep active filters, errors and consequences visible. Preserve logical reading and keyboard order.
 - Prefer content-width controls with minimum touch heights. Let long labels wrap and let groups break before controls collide. Size fields for plausible values and allow flexible columns to shrink. Avoid stretching every short action to full width.
-- Use native details/summary or a button with aria-expanded and aria-controls. Keep collapsed content out of the tab order. If focus is inside a closing region, return it to the trigger.
+- For inline expansion use the disclosure recipe below. A bare details toggle can snap open and closed. Use a button with aria-expanded and aria-controls or an equivalent accessible primitive. Keep collapsed content out of the tab order. If focus is inside a closing region, return it to the trigger.
 - Static items get no pointer, lift, press or hover tint. A subtle table row fill may help track values across columns. Keep individual actions distinct.
+
+## Expandable rows and accordions
+- Use `assets/components/disclosure.tsx` (React 19) inside a cell or list item. Inline details push the following content down. Floating menus use the separate popup recipe. Use a stable key per item and a unique panel ID.
+- Keep the panel mounted. Animate the grid track from 0fr to 1fr, opacity from 0 to 1 and the same chevron from right to down over the shared 200ms duration. Reverse from the current frame. Put all spacing inside the clipped child. Avoid hardcoded maximum heights, conditional rendering, hidden or display:none during transitions.
+- Update expanded and inert states together. Return focus to the trigger before hiding a focused descendant. For a primitive with its own dimensions and transitions, adapt that mechanism instead of layering animations.
+- Use `mono-table mono-expandable` with an appropriate colgroup or stable grid tracks. Let long details wrap within their assigned width. Top-align summary cells with matching 44px inner alignment boxes. When space is tight, use a full-width detail region below the summary. Animate inside a wrapper, never the table row itself. Preserve row gaps when closed.
 
 ## Typography, depth and images
 - Use `mono-title` for large headings with balanced lines, 1.18 leading and -0.025em tracking. Check accents and line breaks with the real font. Keep small text and scripts that need natural spacing at their normal tracking.

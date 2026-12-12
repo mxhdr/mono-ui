@@ -21,7 +21,7 @@ Resolve resource paths relative to this SKILL.md. Read only the files relevant t
 2. For design advice or review, apply the rules below and consult `references/slop.md` for common issues. Leave files unchanged unless edits are requested.
 3. For implementation, keep the current stack and conventions. Read the relevant sections of `references/components.md`. Adapt the tokens and interaction rules in `assets/theme.css` and any useful examples in `assets/components/`. Preserve unrelated styles, behavior and layout. The examples are optional.
 4. For a new project with no requested stack, default to Next.js, TypeScript, Tailwind, shadcn with Base UI, Manrope and GitHub Octicons (`@primer/octicons-react`). Merge the theme into global styles and connect the font to `--font-manrope`.
-5. Verify the changed behavior using the applicable checks below.
+5. On a finished build, run the full component pass below across the assembled interface. For a targeted fix check the changed component, its variants and adjacent interactions.
 
 ## The look
 
@@ -45,6 +45,7 @@ Resolve resource paths relative to this SKILL.md. Read only the files relevant t
 | Focus | Use `mono-field` for inputs and dropdown triggers. Share one 1px inset stroke and 150ms ease-out transition across search, text fields and dropdowns. Use `--control-stroke` (dark gray in dark mode, near-black in light). Activate fields on focus and `mono-trigger` only while expanded. Keep keyboard focus distinct. |
 | Dropdowns | Use a styled Base UI Select for values or DropdownMenu for actions. Style the popup and every item. Fade with 4px vertical travel only. Keep width and horizontal position steady through dismissal. Never leave a browser-native picker. |
 | Errors | Group the message and recovery action with 12px of space. Center them vertically side by side, then stack and left-align when space runs out. |
+| Inline expansion | Use `assets/components/disclosure.tsx` or equivalent for expandable rows, accordions and inline details. Animate height, fade and chevron together in both directions. Keep adjacent columns fixed. |
 | Rows | Use `mono-row` on list items or body rows. Leave 6px between table rows and 2px between list items. Fade a uniform fill for table tracking and actionable list items. Keep static list items still. Keep all four corners clean, with no partial edge strokes. |
 | Input | Match cursors to actions. Give touch its own pressed feedback. Disable activation and hover together. Follow the input guidance in `references/components.md`. |
 | Alignment | Center icon, label and badge groups optically. Align numeric columns with tabular digits. |
@@ -74,6 +75,13 @@ These read as machine-made. Full list with fixes in `references/slop.md`.
 - Controls that do nothing, or screens with only the happy path.
 
 ## Verify
+
+Before calling a build finished, walk every reachable view in the running app. Inventory its components, including conditional and mobile-only variants, nested controls and portaled surfaces. Track each variant, state tested, result and any blocker. Inspect every instance visually and exercise every distinct implementation and behavior. Verify live styling and motion again after integration.
+
+- Check resting appearance, typography, icon alignment, spacing and theme tokens. Exercise applicable hover, focus, press, disabled, loading, expanded, selected, error and dismissal states. Test pointer, keyboard and touch. Keep static content still.
+- With motion enabled, observe transitions in both directions, including rapid reversal. For each animated component check an intermediate frame using playback, animation inspection or sampled computed styles. A static screenshot or CSS declaration cannot prove motion. Check that reduced motion reaches the same end states without travel.
+- Check the layouts on both sides of responsive breakpoints. Expand a short and long row, including the last one, and compare column positions throughout. Confirm following rows move smoothly, the chevron turns, closed details take no space and hidden controls cannot receive focus.
+- Fix failures and rerun affected checks. Use safe test data for consequential actions. Summarize coverage and untested states honestly. Template checks alone do not verify a finished application.
 
 1. For JS, TS and CSS changes, run `node "<skill directory>/scripts/audit.ts" <source paths>` with Node 22.18+ or use the project’s tsx runner. Review findings in scope. A deliberate exception gets `// audit-ignore` with a reason.
 2. Use the project’s available type checks, tests and build.
