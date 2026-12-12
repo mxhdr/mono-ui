@@ -10,6 +10,19 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 - Reserve a stable scrollbar gutter on the scrolling container. Avoid double compensation by scroll-lock libraries. Compare the position of persistent content before opening and after closing overlays. Use font metric adjustment or a matched fallback for web fonts. Reserve image dimensions and keep skeletons and pending actions the same size as their content.
 - Give flex and grid children room to shrink with min-width: 0 and minmax(0, 1fr). Wrap action groups and use `mono-wrap` for long text. Use `mono-ellipsis` only for secondary labels with a keyboard and touch accessible way to see the full value. Keep important identifiers and errors readable. Contain wide tables in a local scroll region.
 
+## Responsive layout and disclosure
+- Rank the primary task, supporting context and occasional actions before choosing a breakpoint. Keep the first two visible. Move optional details into a labeled disclosure or overflow menu when space runs out. Keep active filters, errors and consequences visible. Preserve logical reading and keyboard order.
+- Prefer content-width controls with minimum touch heights. Let long labels wrap and let groups break before controls collide. Size fields for plausible values and allow flexible columns to shrink. Avoid stretching every short action to full width.
+- Use native details/summary or a button with aria-expanded and aria-controls. Keep collapsed content out of the tab order. If focus is inside a closing region, return it to the trigger.
+- Static items get no pointer, lift, press or hover tint. A subtle table row fill may help track values across columns. Keep individual actions distinct.
+
+## Typography, depth and images
+- Use `mono-title` for large headings with balanced lines, 1.18 leading and -0.025em tracking. Check accents and line breaks with the real font. Keep small text and scripts that need natural spacing at their normal tracking.
+- For parallel rounded edges, use `mono-inset` with --outer-radius and --inset measured to the inner edge, including any border. A 14px corner with 4px padding becomes 10px. Preserve pills. Use glass-overlay on floating content with mono-modal or mono-drawer for deeper shadows. Avoid stacking shadows.
+- The theme supplies monochrome selection and a slim scrollbar on fine pointers. Use `mono-scroll` for nested scroll containers. Preserve platform scrolling, forced colors and selectable text.
+- Reserve image dimensions with intrinsic width and height or `mono-media` and --media-ratio. Keep related thumbnails consistent. Set --media-position for the subject, or --media-fit to contain for diagrams, screenshots and logos. Use responsive sources. Load offscreen images lazily. Keep the main image eager.
+- Provide meaningful alt text or empty alt for decoration. Replace broken images with a same-size neutral fallback or initials, preserving the accessible name. Avoid repeated retries. Use a matching placeholder during slow loads.
+
 ## Native fields
 - Add `mono-native` to date, time, number and file inputs. Combine with `mono-field glass` for text-like fields. Use the theme's color-scheme for the system picker and number arrows. Keep locale, keyboard entry, step and validation behavior. Preserve the file selector and selected filename. Provide a wrapping filename summary for long names.
 - Check autofill text, caret, fill and inset focus stroke together. Keep forced-color support. Browser-owned panels and file dialogs may retain system styling. Avoid hiding native affordances or using long transitions to conceal autofill.
@@ -46,7 +59,7 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 - Sit directly on a surface, no outer box inside a Panel. 44px rows, spacing or straight inset dividers, no zebra, no vertical lines.
 - Header: 12px, medium, muted, sentence case. Numbers right-aligned and `tabular-nums`.
 - Use `mono-table` on the table and `mono-row` on each body row with 12px horizontal cell padding, separate borders and 6px vertical spacing with no horizontal gaps. Keep row and cell backgrounds clear at rest and remove competing hover utilities. Use `mono-list` on the list container or set a single 2px row gap on an existing grid or vertical flex layout. Use `mono-row` and the same padding for list items. Paint only the cells in a table or the item in a list. Remove decorative edge shadows and borders. If separators are needed, draw straight lines independently of the rounded fill, inset beyond its corners. Keep keyboard focus visible. Row actions in a `…` menu with an `aria-label`.
-- Mobile: drop low-value columns or switch to a list. Only the table may scroll sideways, never the page.
+- Mobile: move low-priority columns into accessible row details or switch to a list. Only the table may scroll sideways, never the page.
 
 ## Overlays
 - Dialog, Popover, DropdownMenu, Toast: `glass-overlay rounded-card`, 1 layer at a time.
@@ -55,9 +68,19 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 - Keep positioning on a separate wrapper. Anchor to an unscaled box if the trigger shrinks on press. Keep width and horizontal alignment stable during exit, including when selection changes the label. Check selection, outside clicks, Escape and rapid toggles for drift. If surrounding content also moves, check scrollbar compensation when scroll lock changes.
 - Use `mono-modal` for a centered dialog and `mono-scrim` for its backdrop. Fade the dialog from 0.97 scale and 6px below center over 160ms. Fade the entire backdrop evenly over the same 160ms, starting immediately with the dialog. Keep centering and portal positioning on a separate wrapper.
 
+## Dismissal and scroll restoration
+- Use the overlay primitive’s outside-interaction API. Dismiss only the topmost eligible layer. Include portaled children and triggers in its boundary. Ignore drags that began inside, scrollbar gestures and the opening event. Never discard unsaved work on a stray click.
+- Keep a dismissible modal backdrop in place through the closing click so it cannot activate content underneath. For transient menus, avoid replaying events and accidental activations. Allow intentional field focus changes. Escape returns focus to the opener without scrolling.
+- Prefer browser or router scroll restoration. For custom scrollers, save position per history entry and container before leaving. Restore on Back or Forward after content is ready. For changing or virtualized lists use a stable item key and offset. Stop if the user scrolls. Avoid double restoration. Preserve the underlying offset across overlays, respect fragment targets and start genuinely new views at the top.
+
+## Reordering
+- Use `mono-handle` on a dedicated drag handle. Start dragging after a small movement threshold. Keep the source space reserved. Mark only valid destinations with `mono-drop` and data-drop="inside", "before" or "after". Use a positioned item wrapper for insertion lines.
+- Reorder by stable IDs. Animate displaced items from their previous positions with `mono-reorder` or the drag library's transform transition. Keep the dragged item attached to the pointer without easing. Avoid simultaneous transforms on the same node. Disable movement for reduced motion.
+- Support edge scrolling and keyboard or button-based movement. Announce the new position. Restore the previous order on Escape, invalid drop or save failure. Clear drag styles and keep focus on the moved item.
+
 ## Motion and mounting
 - Reuse `--motion-feedback` for press, hover and focus, `--motion-page` for route content, `--motion-dialog` for dialogs and backdrops, `--motion-popup` for menus, `--motion-panel` for panels and `--motion-exit` for overlay exits. Use the corresponding enter, exit or panel easing token. Map these roles to existing project tokens when available. Honor reduced motion.
-- Use one motion layer per surface. Remove conflicting stock animations. Map the primitive’s starting and ending attributes or data-state="closed" onto the animated node. Keep it mounted through exit using the primitive’s presence support or wait for its transitions to finish before unmounting. Handle interruptions, reduced motion and zero-duration exits. Avoid immediate display:none, fixed timers and delayed navigation.
+- Use one motion layer per surface. Remove conflicting stock animations. Map the primitive’s starting and ending attributes or data-state="closed" onto the animated node. Keep it mounted through exit using the primitive’s presence support or wait for its transitions to finish before unmounting. Preserve the mounted node and retarget its CSS transition from the current frame on reversal. Cancel stale close callbacks and verify the latest state before cleanup or focus return. Handle transition cancellation, reduced motion and zero-duration exits. Avoid immediate display:none, fixed timers and delayed navigation.
 - Use `mono-collapse` on a persistent, nonshrinking in-flow panel. Set --mono-size to its expanded width and --mono-rail to the collapsed width (default zero). Toggle data-state between open and closed. Keep inner content at a fixed width to avoid text reflow. Use `mono-drawer` for an overlay panel instead, with --mono-x set to -100% on the left or 100% on the right. Restore focus and make hidden content inert.
 - Apply `mono-page` to newly mounted route content only. Keep persistent controls stationary. Skip initial load, filtering, typing and ordinary rerenders. Use a single 150ms opacity fade with no translation or navigation delay.
 - Destructive: name the thing and the consequence ("Delete project Atlas?"), or offer Undo instead.
@@ -72,12 +95,14 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 - Give each chart a text summary or table alternative.
 
 ## States (every data view)
-- Loading: `Skeleton` in the final layout's shape, so nothing jumps.
+- Start work immediately. Mark the region aria-busy and guard duplicate submits immediately. Use the theme's --loading-delay (200ms) before showing a spinner or skeleton. The Button template uses mono-pending and mono-pending-label to swap visuals in place. Cancel pending indicators on completion or navigation. Never delay a result to finish an animation.
+- For an initial load reserve the final geometry. Apply `mono-skeleton` to empty aria-hidden blocks matching real lines, rows and media. Use a quiet pulse without shimmer, static under reduced motion. Keep previous results visible during refresh. For long operations provide a concise status and real progress when measurable.
 - Empty: `Empty` with a plain heading, one sentence and one action. No illustration.
 - For a failed load, place the message and Retry button together in a `flex flex-wrap items-center gap-3` group with 16px vertical breathing room inside the existing surface. Give the message `m-0 min-w-0 text-destructive leading-5` and role="alert" for new failures. Keep the action neutral, intrinsic-width and aligned to the start on wrap. Avoid absolute positioning and full-width buttons. Keep field validation beside its field.
 - Long content: `min-w-0` with `truncate` or `break-words`; test a 60-character name and 1,000 rows (paginate or virtualize).
 
 ## Copy
+- If removing a sentence leaves the same choices, meaning and next step, remove it. Skip repeated headings, obvious instructions and filler introductions. Keep necessary labels, constraints, consequences and recovery guidance.
 - Verb first: "Create invoice", not "Submit". Sentence case. No exclamation marks, no "successfully".
 - Say what the thing does. Numerals for counts. Locale-aware dates and money through `Intl`.
 - Menu items that open a follow-up, and in-progress labels, end with `…`.

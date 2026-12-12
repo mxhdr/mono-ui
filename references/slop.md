@@ -45,6 +45,9 @@ Run through this when reviewing a screen. The audit script catches only the mech
 ## Behavior
 | Tell | Do instead |
 |---|---|
+| Static elements that look clickable | Keep interaction cues on real actions |
+| Every control stretched or stacked on mobile | Keep the main action visible and disclose secondary options |
+| Spinner flashes on a quick response | Delay only the loading indicator |
 | Dead buttons and `href="#"` | Wire it or remove it |
 | Happy path only | Loading, empty, error, long content |
 | `div` with `onClick` | `button` or `Link` |

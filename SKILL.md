@@ -31,8 +31,11 @@ Resolve resource paths relative to this SKILL.md. Read only the files relevant t
 | Layers | `background` → `card` → `raised`. Small tonal steps plus a faint 1px inner outline (`surface`, `glass`). Never a big jump in darkness. |
 | Themes | Dark is the default. Light is supported. Check both. |
 | Primary action | White pill in dark, near-black pill in light. One per view. |
-| Shape | Buttons, tabs, inputs, badges: pill. Cards, menus, dialogs: 14px (`rounded-card`). Anything inside them that is not a pill: 10px (`rounded-inner`). |
+| Shape | Buttons, tabs, inputs, badges: pill. Cards, menus, dialogs: 14px (`rounded-card`). Use concentric corners for closely nested edges. Subtract the inset from the outer radius (`mono-inset`). Use 10px for independent inner elements. |
 | Glass | Subtle. Controls and cards: `glass` (translucent fill + inner outline). Menus, dialogs, toasts: `glass-overlay` (adds blur). Never blur static content, never glow. |
+| Depth | Keep static surfaces flat. Use a small, soft shadow for menus and a broader one for dialogs. |
+| Reading | Use monochrome text selection and quiet, rounded scrollbar thumbs. Give large headings slightly tighter tracking and balanced wrapping with `mono-title`. |
+| Media | Reserve image dimensions, choose a crop for the content and keep a same-size fallback. |
 | Type | Manrope via `next/font`, weights 400, 500, 600. Sizes 12, 13, 14 (body), 16, 20, 28. Sentence case. An italic serif is optional for a prominent opening headline or a phrase within it. Keep body text and controls in the primary sans serif. `tabular-nums` for data. |
 | Icons | Use the native 16px Octicons outline designs in controls with opaque `currentColor`. Preserve their filled path geometry. See the icon checks in `references/components.md`. An icon must aid recognition, or it goes. |
 | Spacing | 4px grid. Card padding 20px, gap between cards 12px, page gutter 24px (16px mobile). Padding is even on all sides. |
@@ -42,13 +45,20 @@ Resolve resource paths relative to this SKILL.md. Read only the files relevant t
 | Focus | Use `mono-field` for inputs and dropdown triggers. Share one 1px inset stroke and 150ms ease-out transition across search, text fields and dropdowns. Use `--control-stroke` (dark gray in dark mode, near-black in light). Activate fields on focus and `mono-trigger` only while expanded. Keep keyboard focus distinct. |
 | Dropdowns | Use a styled Base UI Select for values or DropdownMenu for actions. Style the popup and every item. Fade with 4px vertical travel only. Keep width and horizontal position steady through dismissal. Never leave a browser-native picker. |
 | Errors | Group the message and recovery action with 12px of space. Center them vertically side by side, then stack and left-align when space runs out. |
-| Rows | Use `mono-row` on list items or body rows. Leave 6px between table rows and 2px between list items. Fade one uniform, full-height fill in and out. Keep all four corners clean, with no partial edge strokes. |
+| Rows | Use `mono-row` on list items or body rows. Leave 6px between table rows and 2px between list items. Fade a uniform fill for table tracking and actionable list items. Keep static list items still. Keep all four corners clean, with no partial edge strokes. |
 | Input | Match cursors to actions. Give touch its own pressed feedback. Disable activation and hover together. Follow the input guidance in `references/components.md`. |
 | Alignment | Center icon, label and badge groups optically. Align numeric columns with tabular digits. |
 | Stability | Reserve scroll gutters and loading space, match fallback font metrics and allow long content to wrap. Prevent unintended movement on overlay open and close. |
 | Menus and fields | Use the same surface and item treatments for context menus. Adapt native controls and autofill to each theme while keeping platform behavior. |
-| Motion | Use the shared `--motion-*` and `--ease-*` tokens in `assets/theme.css`. Keep 150ms color and press transitions. Animate both opening and closing of dropdowns, dialogs and collapsible panels. Use a 160ms modal entrance with a simultaneous 160ms backdrop fade. Fade only incoming page content. Use the motion classes in `assets/theme.css` and lifecycle guidance in `references/components.md`. Respect reduced motion. |
+| Motion | Use the shared `--motion-*` and `--ease-*` tokens in `assets/theme.css`. Keep 150ms color and press transitions. Reverse interrupted transitions from the current frame. Animate both opening and closing of dropdowns, dialogs and collapsible panels. Use a 160ms modal entrance with a simultaneous 160ms backdrop fade. Fade only incoming page content. Use the motion classes in `assets/theme.css` and lifecycle guidance in `references/components.md`. Respect reduced motion. |
 | Mobile fields | Keep placeholders at 14px equivalent and editable text at 16px on touch devices. |
+
+## Interaction and content
+
+- Prioritize the main task at each width. Size controls to their content. Reveal secondary choices on demand and keep essentials accessible. Cut copy that repeats the interface.
+- Keep pointer, hover and press cues meaningful. Only real actions should look clickable.
+- Follow `references/components.md` for outside dismissal, restoring scroll on return, drag feedback and delayed loading indicators. Use these patterns where the feature exists.
+- Keep useful content visible on refresh. Reserve skeleton space on first load and delay visual indicators by 200ms without delaying work or input feedback.
 
 ## Never
 
@@ -75,5 +85,6 @@ These read as machine-made. Full list with fixes in `references/slop.md`.
 8. Check icon joins at 100% in both themes on 1x and 2x displays when available. Inspect suspect shapes at high zoom for protruding ends.
 9. Check disabled and loading behavior with pointer and keyboard. Tap then scroll on touch. Check context menus near viewport edges and native controls in both themes where applicable.
 10. Try long content and 200% zoom. Check for layout shifts during font load, scrollbar changes and overlay dismissal. Confirm loading, empty and error states.
+11. Where applicable, check click-through on dismissal, Back after scrolling, drag cancellation, fast and slow requests, broken images and narrow layouts with secondary actions expanded.
 
 In the final report, state the assumptions you made and anything you could not verify.

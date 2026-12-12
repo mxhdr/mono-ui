@@ -4,7 +4,7 @@ import { SyncIcon } from "@primer/octicons-react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full text-[13px] font-medium leading-5 mono-press [&_svg]:block [&_svg]:shrink-0",
+  "relative inline-flex max-w-full min-w-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-normal text-center rounded-full text-[13px] font-medium leading-5 mono-press [&_svg]:block [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -12,12 +12,12 @@ export const buttonVariants = cva(
         secondary: "glass text-foreground mono-enabled:hover:bg-(--glass-hover)",
         ghost: "text-muted-foreground mono-enabled:hover:bg-(--glass-hover) mono-enabled:hover:text-foreground",
         destructive: "glass text-destructive mono-enabled:hover:bg-destructive/10",
-        link: "h-auto! px-0! text-foreground underline underline-offset-4",
+        link: "min-h-0! p-0! text-foreground underline underline-offset-4",
       },
       size: {
-        default: "h-9 px-4 pointer-coarse:h-11",
-        sm: "h-8 px-3 pointer-coarse:h-11",
-        lg: "h-10 px-5 pointer-coarse:h-11",
+        default: "min-h-9 px-4 py-1 pointer-coarse:min-h-11",
+        sm: "min-h-8 px-3 py-1 pointer-coarse:min-h-11",
+        lg: "min-h-10 px-5 py-1 pointer-coarse:min-h-11",
         icon: "size-9 pointer-coarse:size-11",
       },
     },
@@ -39,8 +39,8 @@ export function Button({ className, variant, size, loading = false, disabled, ch
       aria-busy={loading || undefined}
       {...props}
     >
-      {loading && <SyncIcon aria-hidden size={16} className="absolute animate-spin" />}
-      <span className={cn("mono-cluster", loading && "opacity-0")}>{children}</span>
+      {loading && <span className="absolute mono-pending" aria-hidden="true"><SyncIcon size={16} className="motion-safe:animate-spin" /></span>}
+      <span className={cn("mono-cluster mono-wrap", loading && "mono-pending-label")}>{children}</span>
     </ButtonPrimitive>
   );
 }
