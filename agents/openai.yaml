@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mono UI"
+  short_description: "Monochrome styling and interaction design for web UI"
+  default_prompt: "Use $mono-ui to design this screen."

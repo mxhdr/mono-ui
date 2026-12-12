@@ -1,0 +1,74 @@
+---
+name: mono-ui
+description: "Apply the user’s monochrome UI preferences when designing, building, polishing or reviewing web interfaces and components across frameworks. Covers visual styling, interaction states, motion and accessibility. Skip backend-only tasks."
+---
+
+# Mono UI
+
+Quiet, precise monochrome interfaces. Near-black (not pitch black), grays with zero hue, layers that sit close together, white as the only accent, thin inner outlines, pill controls.
+
+## Priority
+
+1. What the user says in this conversation.
+2. An existing product's design system, if the repo has a deliberate one. Match it and say so.
+3. This skill.
+
+## Workflow
+
+Resolve resource paths relative to this SKILL.md. Read only the files relevant to the request.
+
+1. Identify the task a person came to do and the content they need first. Let those determine the layout. Omit sections that serve no purpose in this request. Inspect the existing components, styles, dependencies and project instructions. Ask only about unresolved choices that materially affect the result.
+2. For design advice or review, apply the rules below and consult `references/slop.md` for common issues. Leave files unchanged unless edits are requested.
+3. For implementation, keep the current stack and conventions. Read the relevant sections of `references/components.md`. Adapt the tokens and interaction rules in `assets/theme.css` and any useful examples in `assets/components/`. Preserve unrelated styles, behavior and layout. The examples are optional.
+4. For a new project with no requested stack, default to Next.js, TypeScript, Tailwind, shadcn with Base UI, Manrope and GitHub Octicons (`@primer/octicons-react`). Merge the theme into global styles and connect the font to `--font-manrope`.
+5. Verify the changed behavior using the applicable checks below.
+
+## The look
+
+| Thing | Rule |
+|---|---|
+| Color | Tokens only. Hue appears only in status (success, warning, danger) and in user images or avatars. Charts are grayscale. |
+| Layers | `background` → `card` → `raised`. Small tonal steps plus a faint 1px inner outline (`surface`, `glass`). Never a big jump in darkness. |
+| Themes | Dark is the default. Light is supported. Check both. |
+| Primary action | White pill in dark, near-black pill in light. One per view. |
+| Shape | Buttons, tabs, inputs, badges: pill. Cards, menus, dialogs: 14px (`rounded-card`). Anything inside them that is not a pill: 10px (`rounded-inner`). |
+| Glass | Subtle. Controls and cards: `glass` (translucent fill + inner outline). Menus, dialogs, toasts: `glass-overlay` (adds blur). Never blur static content, never glow. |
+| Type | Manrope via `next/font`, weights 400, 500, 600. Sizes 12, 13, 14 (body), 16, 20, 28. Sentence case. `tabular-nums` for data. |
+| Icons | Use the native 16px Octicons outline designs in controls with opaque `currentColor`. Preserve their filled path geometry. See the icon checks in `references/components.md`. An icon must aid recognition, or it goes. |
+| Spacing | 4px grid. Card padding 20px, gap between cards 12px, page gutter 24px (16px mobile). Padding is even on all sides. |
+| Density | Balanced: 36px controls, 44px table rows. |
+| Press | Use `mono-press` on buttons and pill tabs. Scale the entire control uniformly from its center to 0.98 while held, then ease back to 1 on release. No spring, overshoot, translation or layered press effects. |
+| Tabs | Use `mono-pill`. Fade the fill in place. Keep content stationary and each capsule at its own natural width. |
+| Focus | Use `mono-field` for inputs and dropdown triggers. Share one 1px inset stroke and 150ms ease-out transition across search, text fields and dropdowns. Use `--control-stroke` (dark gray in dark mode, near-black in light). Activate fields on focus and `mono-trigger` only while expanded. Keep keyboard focus distinct. |
+| Dropdowns | Use a styled Base UI Select for values or DropdownMenu for actions. Style the open popup and every item. Never leave a browser-native picker. |
+| Errors | Group the message and recovery action with 12px of space. Center them vertically side by side, then stack and left-align when space runs out. |
+| Rows | Use `mono-row` on list items or body rows. Leave a 2px vertical gap between adjacent rows. Fade one uniform, full-height fill in and out. Keep all four corners clean, with no partial edge strokes. |
+| Motion | Keep 150ms color and press transitions. Animate both opening and closing of dropdowns, dialogs and collapsible panels. Use a 190ms modal entrance. Fade only incoming page content. Use the motion classes in `assets/theme.css` and lifecycle guidance in `references/components.md`. Respect reduced motion. |
+| Mobile fields | Keep placeholders at 14px equivalent and editable text at 16px on touch devices. |
+
+## Never
+
+These read as machine-made. Full list with fixes in `references/slop.md`.
+
+- Gradients of any kind, purple or blue accents, glows, blue-tinted grays.
+- Cards inside cards. Group with spacing, headings or a divider.
+- Centered hero plus three feature boxes. Open on the user's actual data or task.
+- Emoji as icons; icons in tinted squares above text.
+- Tiny ALL CAPS eyebrow labels, decorative badges and "live" dots.
+- Invented proof or filler: fake testimonials, made-up percentages, lorem ipsum, "Seamlessly unlock your potential".
+- A stat card for every number, or panels nobody acts on.
+- Controls that do nothing, or screens with only the happy path.
+
+## Verify
+
+1. For JS, TS and CSS changes, run `node "<skill directory>/scripts/audit.ts" <source paths>` with Node 22.18+ or use the project’s tsx runner. Review findings in scope. A deliberate exception gets `// audit-ignore` with a reason.
+2. Use the project’s available type checks, tests and build.
+3. Open the screen in a browser and screenshot it in dark and light, at 1440px and 390px. Look at the screenshots: alignment, uneven padding, clipped or wrapping text, weak hierarchy, sideways scroll. Fix and re-shoot.
+4. Tab through it: every control reachable, focus visible, overlays close with Escape and return focus.
+5. Hold and release controls, switch short and long labels rapidly, focus and blur fields, open each picker with mouse and keyboard, and hover then leave rows. Select an option and separately dismiss by clicking away. Check for a lingering stroke or flash after focus returns. Compare search focus and blur with popup open and close. Check both transition directions, rounded ends, focus contrast and reduced motion.
+6. Check that the entire button scales smoothly as one unit on press and release. Force a failure and check recovery spacing with wrapped text at both widths.
+7. Inspect panel and popup motion in both directions, including quick reversals. Check the incoming page fade, mobile search placeholder, and all four row corners mid-hover and at rest in both themes.
+8. Check icon joins at 100% in both themes on 1x and 2x displays when available. Inspect suspect shapes at high zoom for protruding ends.
+9. Confirm loading, empty, error and long-content states exist.
+
+In the final report, state the assumptions you made and anything you could not verify.

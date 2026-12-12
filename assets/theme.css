@@ -1,0 +1,288 @@
+/* Mono UI tokens for Tailwind v4 + shadcn. Merge into app/globals.css and keep the existing shadcn imports.
+   Dark is the default: use next-themes with attribute="class" defaultTheme="dark" enableSystem={false}. */
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --background: #f6f6f6;
+  --foreground: #141414;
+  --card: #fcfcfc;
+  --card-foreground: #141414;
+  --raised: #f1f1f1;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #efefef;
+  --secondary-foreground: #141414;
+  --muted: #efefef;
+  --muted-foreground: #5c5c5c;
+  --accent: #ececec;
+  --accent-foreground: #141414;
+  --destructive: #9b1c2c;
+  --success: #17603f;
+  --warning: #755000;
+  --border: rgb(0 0 0 / 0.08);
+  --input: rgb(0 0 0 / 0.12);
+  --ring: #171717;
+  --line: rgb(0 0 0 / 0.08);
+  --glass: rgb(255 255 255 / 0.7);
+  --glass-hover: rgb(0 0 0 / 0.04);
+  --glass-overlay: rgb(255 255 255 / 0.82);
+  --chart-1: #171717;
+  --chart-2: #4d4d4d;
+  --chart-3: #737373;
+  --chart-4: #9a9a9a;
+  --chart-5: #c2c2c2;
+  --radius: 0.625rem;
+  --font-app: var(--font-manrope, "Manrope Variable"), ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0c0c0c;
+  --foreground: #ededed;
+  --card: #111111;
+  --card-foreground: #ededed;
+  --raised: #161616;
+  --popover: #161616;
+  --popover-foreground: #ededed;
+  --primary: #ededed;
+  --primary-foreground: #0c0c0c;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #161616;
+  --muted-foreground: #999999;
+  --accent: #1c1c1c;
+  --accent-foreground: #ededed;
+  --destructive: #ee8a93;
+  --success: #74c79a;
+  --warning: #d6b16a;
+  --border: rgb(255 255 255 / 0.06);
+  --input: rgb(255 255 255 / 0.1);
+  --ring: #ededed;
+  --line: rgb(255 255 255 / 0.06);
+  --glass: rgb(255 255 255 / 0.035);
+  --glass-hover: rgb(255 255 255 / 0.07);
+  --glass-overlay: rgb(22 22 22 / 0.78);
+  --chart-1: #ededed;
+  --chart-2: #bdbdbd;
+  --chart-3: #8f8f8f;
+  --chart-4: #666666;
+  --chart-5: #444444;
+}
+
+:root { --control-stroke: var(--ring); }
+.dark { --control-stroke: #606060; }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-raised: var(--raised);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: var(--font-app);
+  --radius-card: 14px;
+  --radius-inner: 10px;
+}
+
+/* Static surface: cards and panels. */
+@utility surface {
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  @media (forced-colors: active) { outline: 1px solid CanvasText; }
+}
+
+/* Translucent control or panel with the inner 1px outline. */
+@utility glass {
+  background-color: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+  @media (forced-colors: active) { outline: 1px solid CanvasText; }
+}
+
+/* Things that float over content: menus, dialogs, toasts. */
+@utility glass-overlay {
+  background-color: var(--glass-overlay);
+  backdrop-filter: blur(20px);
+  box-shadow: inset 0 0 0 1px var(--line), 0 16px 40px rgb(0 0 0 / 0.24);
+  @media (prefers-reduced-transparency: reduce) { background-color: var(--popover); backdrop-filter: none; }
+  @media (forced-colors: active) { outline: 1px solid CanvasText; }
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-app);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  @media (pointer: coarse) { input, select, textarea { font-size: 16px; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  }
+}
+
+/* Scope these rules to Octicons. Leave charts and custom artwork alone. */
+svg[data-component="Octicon"] {
+  display: block;
+  flex-shrink: 0;
+  fill: currentColor;
+  stroke: none;
+  shape-rendering: auto;
+}
+
+.mono-press, .mono-pill, .mono-field {
+  transition: scale 150ms ease-out, background-color 150ms ease-out,
+    color 150ms ease-out, opacity 150ms ease-out, box-shadow 150ms ease-out;
+}
+.mono-press { transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .mono-press:active:not(:disabled, [data-disabled], [aria-disabled="true"]) { scale: .98; }
+}
+.mono-pill {
+  border-radius: 9999px;
+  min-inline-size: max-content;
+}
+.mono-pill:is([aria-selected="true"], [aria-current="page"], [data-active]) {
+  background-color: var(--glass-hover);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.mono-field {
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.mono-field:not(.mono-trigger, button[aria-haspopup]):focus-within,
+.mono-field:is(.mono-trigger, button[aria-haspopup]):is(
+  [aria-expanded="true"],
+  :not([aria-expanded]):is([data-state="open"], [data-popup-open]:not([data-popup-open="false"]))
+) {
+  box-shadow: inset 0 0 0 1px var(--control-stroke);
+}
+
+@media (forced-colors: none) {
+  .mono-field:focus, .mono-field input:focus { outline: none; }
+  /* Distinguish keyboard focus from an expanded popup. */
+  .mono-field:is(.mono-trigger, button[aria-haspopup]):focus-visible {
+    outline: 2px dashed var(--muted-foreground);
+    outline-offset: -4px;
+  }
+}
+@media (forced-colors: active) {
+  .mono-field:focus-within { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+.mono-option, .mono-row:not(tr), tr.mono-row > * {
+  transition: background-color 150ms ease-out;
+}
+.mono-option, .mono-row:not(tr) { border-radius: var(--radius); }
+tr.mono-row > :first-child {
+  border-start-start-radius: var(--radius);
+  border-end-start-radius: var(--radius);
+}
+tr.mono-row > :last-child {
+  border-start-end-radius: var(--radius);
+  border-end-end-radius: var(--radius);
+}
+.mono-option:not([data-disabled]):is(:hover, [data-highlighted], :focus-visible),
+.mono-row:not(tr):is(:hover, :focus-within),
+tr.mono-row:is(:hover, :focus-within) > * {
+  background-color: var(--glass-hover);
+}
+
+/* Keep hint size independent of touch input size. */
+:is(input.mono-field, .mono-field input, input[type="search"])::placeholder {
+  font-size: .875rem;
+}
+@media (pointer: coarse) {
+  :is(input.mono-field, .mono-field input, input[type="search"]) { font-size: 1rem; }
+}
+
+/* Separate the rounded highlight from any straight separators. */
+.mono-table { border-collapse: separate; border-spacing: 0 2px; }
+.mono-list { display: grid; row-gap: 2px; }
+tr.mono-row, tr.mono-row > *, .mono-row:not(tr) {
+  border: 0;
+  background-image: none;
+  box-shadow: none;
+}
+tr.mono-row { background-color: transparent; }
+
+.mono-collapse {
+  flex: none;
+  min-inline-size: 0;
+  inline-size: var(--mono-size, 16rem);
+  overflow: clip;
+}
+.mono-collapse[data-state="closed"] { inline-size: var(--mono-rail, 0px); }
+@media (prefers-reduced-motion: no-preference) {
+  .mono-collapse { transition: inline-size 220ms ease-in-out; }
+  .mono-popup {
+    --mono-scale: .965;
+    --mono-y: -4px;
+    transform-origin: var(--transform-origin, top center);
+  }
+  .mono-modal { --mono-scale: .97; --mono-y: 6px; --mono-duration: 190ms; }
+  .mono-drawer { --mono-x: -100%; --mono-duration: 220ms; }
+  :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer) {
+    transition-property: opacity, scale, translate;
+    transition-duration: var(--mono-duration, 200ms);
+    transition-timing-function: ease-out;
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+  :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer):is([data-starting-style], [data-ending-style], [data-state="closed"]) {
+    opacity: 0;
+    scale: var(--mono-scale, 1);
+    translate: var(--mono-x, 0px) var(--mono-y, 0px);
+  }
+  :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer):is([data-ending-style], [data-state="closed"]) {
+    transition-duration: 160ms;
+    transition-timing-function: ease-in;
+  }
+  @starting-style {
+    :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer) {
+      opacity: 0;
+      scale: var(--mono-scale, 1);
+      translate: var(--mono-x, 0px) var(--mono-y, 0px);
+    }
+  }
+  .mono-page { animation: mono-arrive 150ms ease-out; }
+  @keyframes mono-arrive { from { opacity: .72; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer):is([data-ending-style], [data-state="closed"]) { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer, .mono-collapse, .mono-page) {
+    transition-property: none;
+    animation: none;
+  }
+}

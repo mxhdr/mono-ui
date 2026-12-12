@@ -1,0 +1,46 @@
+import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { cva, type VariantProps } from "class-variance-authority";
+import { SyncIcon } from "@primer/octicons-react";
+import { cn } from "@/lib/utils";
+
+export const buttonVariants = cva(
+  "inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full text-[13px] font-medium leading-5 mono-press [&_svg]:block data-disabled:cursor-default data-disabled:opacity-50 [&_svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground focus-visible:outline-primary-foreground shadow-[inset_0_0_0_1px_rgb(128_128_128/0.25)] hover:bg-primary/90",
+        secondary: "glass text-foreground hover:bg-(--glass-hover)",
+        ghost: "text-muted-foreground hover:bg-(--glass-hover) hover:text-foreground",
+        destructive: "glass text-destructive hover:bg-destructive/10",
+        link: "h-auto! px-0! text-foreground underline underline-offset-4",
+      },
+      size: {
+        default: "h-9 px-4 pointer-coarse:h-11",
+        sm: "h-8 px-3 pointer-coarse:h-11",
+        lg: "h-10 px-5 pointer-coarse:h-11",
+        icon: "size-9 pointer-coarse:size-11",
+      },
+    },
+    defaultVariants: { variant: "default", size: "default" },
+  },
+);
+
+type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
+  VariantProps<typeof buttonVariants> & { className?: string; loading?: boolean };
+
+/** For navigation, put buttonVariants() on a <Link> instead of rendering a link through Button. */
+export function Button({ className, variant, size, loading = false, disabled, children, ...props }: ButtonProps) {
+  return (
+    <ButtonPrimitive
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size }), className)}
+      disabled={disabled || loading}
+      focusableWhenDisabled={loading}
+      aria-busy={loading || undefined}
+      {...props}
+    >
+      {loading && <SyncIcon aria-hidden size={16} className="animate-spin" />}
+      {children}
+    </ButtonPrimitive>
+  );
+}
