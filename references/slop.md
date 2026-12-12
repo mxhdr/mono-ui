@@ -32,7 +32,7 @@ Run through this when reviewing a screen. The audit script catches only the mech
 | ALL CAPS eyebrow above headings | Delete it |
 | "New" or "Beta" pills, pulsing dots | Only for real, actionable status |
 | Monospace for style | Only code, IDs, things people copy |
-| One italic serif word in a headline | One typeface |
+| The same word gets italicized in every heading | Use an italic serif selectively when it gives a headline natural emphasis |
 
 ## Content
 | Tell | Do instead |

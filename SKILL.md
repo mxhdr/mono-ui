@@ -33,7 +33,7 @@ Resolve resource paths relative to this SKILL.md. Read only the files relevant t
 | Primary action | White pill in dark, near-black pill in light. One per view. |
 | Shape | Buttons, tabs, inputs, badges: pill. Cards, menus, dialogs: 14px (`rounded-card`). Anything inside them that is not a pill: 10px (`rounded-inner`). |
 | Glass | Subtle. Controls and cards: `glass` (translucent fill + inner outline). Menus, dialogs, toasts: `glass-overlay` (adds blur). Never blur static content, never glow. |
-| Type | Manrope via `next/font`, weights 400, 500, 600. Sizes 12, 13, 14 (body), 16, 20, 28. Sentence case. `tabular-nums` for data. |
+| Type | Manrope via `next/font`, weights 400, 500, 600. Sizes 12, 13, 14 (body), 16, 20, 28. Sentence case. An italic serif is optional for a prominent opening headline or a phrase within it. Keep body text and controls in the primary sans serif. `tabular-nums` for data. |
 | Icons | Use the native 16px Octicons outline designs in controls with opaque `currentColor`. Preserve their filled path geometry. See the icon checks in `references/components.md`. An icon must aid recognition, or it goes. |
 | Spacing | 4px grid. Card padding 20px, gap between cards 12px, page gutter 24px (16px mobile). Padding is even on all sides. |
 | Density | Balanced: 36px controls, 44px table rows. |
