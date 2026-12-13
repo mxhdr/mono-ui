@@ -327,29 +327,26 @@ tr.mono-row:focus-within > *::before { opacity: 1; }
     border-radius: var(--corner-pill);
     background: var(--input);
     box-shadow: inset 0 0 0 1px var(--line);
-    transition: background-color var(--motion-feedback);
+    transition: background-color 180ms var(--ease-panel);
   }
   .mono-switch::before {
     content: "";
     position: absolute;
-    inset-block: 3px;
-    inset-inline: 3px 19px;
+    inset-block-start: 3px;
+    inset-inline-start: 3px;
+    width: 18px;
+    height: 18px;
     border-radius: inherit;
     background: var(--foreground);
+    transform: translateX(0);
   }
-  .mono-switch:checked { background: var(--primary); }
-  .mono-switch:checked::before {
-    inset-inline: 19px 3px;
-    background: var(--primary-foreground);
-  }
+  /* Keep the thumb distinct throughout the track fade, including reversals. */
+  .mono-switch:checked { background: color-mix(in srgb, var(--foreground) 42%, var(--background)); }
+  .mono-switch:checked::before { transform: translateX(16px); }
+  .mono-switch:checked:dir(rtl)::before { transform: translateX(-16px); }
   .mono-switch:focus-visible { outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
-    /* Lead with the travelling edge. The other edge catches up without overshooting. */
-    .mono-switch::before {
-      transition: inset-inline-start 200ms ease-out, inset-inline-end 200ms ease-in-out,
-        background-color var(--motion-feedback);
-    }
-    .mono-switch:checked::before { transition-timing-function: ease-in-out, ease-out, ease; }
+    .mono-switch::before { transition: transform 180ms var(--ease-panel); }
   }
 }
 
