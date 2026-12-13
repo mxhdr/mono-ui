@@ -214,11 +214,14 @@ svg[data-component="Octicon"] {
 .mono-press { transform-origin: center; }
 .mono-outline {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1px var(--input);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (forced-colors: active) {
+  .mono-outline:not(:focus-visible) { outline: 1px solid ButtonText; outline-offset: -1px; }
 }
 @media (hover: hover) and (pointer: fine) {
   .mono-outline:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--input), var(--foreground) 16%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line), var(--foreground) 16%);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -24,6 +24,7 @@ For implementation, adapt `assets/theme.css` and the relevant examples in `asset
 - **Surfaces.** Use faint 1px inset strokes and subtle translucency. Reserve blur and soft shadows for floating layers. Give dialogs more depth than menus.
 - **Shape.** Pill controls and badges, 14px panels and overlays, 10px inner elements. For closely nested curves subtract the inset from the outer radius.
 - **Type.** Manrope at 400, 500 and 600. Use 14px body text. Start with 12, 13, 14, 16, 20 and 28px and adapt display sizes to the composition. Balance large headings with slightly tighter tracking. An italic serif can emphasize an opening headline or phrase. Use sentence case and tabular digits.
+- **Browser tab titles.** When a title needs a separator, use a spaced slash (` / `) or a simple hyphen (` - `). Avoid em dashes.
 - **Icons.** Prefer native 16px Octicons in controls. Align icons, labels and badges by eye at actual size. Use icons for recognition. Skip emoji icons and tinted icon tiles.
 - **Spacing.** Use a 4px spacing rhythm. Start with 24px outer gutters (16px on mobile) where appropriate. Aim for 36px controls and 44px touch targets.
 - **Responsive layout.** Size controls to their content. Preserve the intended hierarchy as space changes. Keep essential content and actions accessible. Let long text wrap before controls collide.
