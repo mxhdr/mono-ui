@@ -13,6 +13,7 @@
   --popover: #ffffff;
   --popover-foreground: #141414;
   --primary: #171717;
+  --primary-hover: #292929;
   --primary-foreground: #fafafa;
   --secondary: #efefef;
   --secondary-foreground: #141414;
@@ -49,6 +50,7 @@
   --popover: #161616;
   --popover-foreground: #ededed;
   --primary: #ededed;
+  --primary-hover: #dedede;
   --primary-foreground: #0c0c0c;
   --secondary: #1a1a1a;
   --secondary-foreground: #ededed;
@@ -82,6 +84,7 @@
   --scroll-thumb: #878787;
   --scroll-hover: #666666;
   --motion-feedback: 150ms;
+  --motion-button-fade: 200ms;
   --motion-page: 150ms;
   --motion-dialog: 160ms;
   --motion-dialog-exit: 120ms;
@@ -208,10 +211,11 @@ svg[data-component="Octicon"] {
 }
 
 .mono-press, .mono-pill, .mono-field {
-  transition: scale var(--motion-feedback) var(--ease-enter), background-color var(--motion-feedback) var(--ease-enter),
-    color var(--motion-feedback) var(--ease-enter), opacity var(--motion-feedback) var(--ease-enter), box-shadow var(--motion-feedback) var(--ease-enter);
+  transition: scale var(--motion-feedback) var(--ease-enter), background-color var(--button-fade, var(--motion-feedback)) var(--ease-enter),
+    color var(--button-fade, var(--motion-feedback)) var(--ease-enter), opacity var(--motion-feedback) var(--ease-enter), box-shadow var(--motion-feedback) var(--ease-enter);
 }
 .mono-press { transform-origin: center; }
+.mono-press.mono-fade { --button-fade: var(--motion-button-fade); }
 .mono-outline {
   background-color: transparent;
   box-shadow: inset 0 0 0 1px var(--line);

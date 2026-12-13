@@ -4,6 +4,8 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 
 ## Controls and icons
 
+- Keep primary buttons light in dark mode and dark in light mode. Use `--primary-hover` for a small shift toward the background and keep the label color unchanged.
+- Pair `mono-fade` with `mono-press` on glass and ghost buttons for a 200ms fill and label fade. Keep ghost buttons borderless.
 - If a text-only button could pass for a label, use the `outline` variant (`mono-outline` with `mono-press`). Keep a muted 1px inset stroke visible at rest. On hover, ease only the stroke color. Keep keyboard focus distinct and leave inline links unboxed.
 - Use `mono-press` once on the whole control. Keep label weight, padding and icon size constant across states. Center icon and label with `mono-cluster`, an 8px gap and 20px line height.
 - Use `@primer/octicons-react` with opaque currentColor. Choose the native 16px or 24px drawing. Preserve filled paths without extra strokes. Fade the whole SVG together. Check joins at 100% zoom and avoid fractional placement or persistent scaling.
@@ -46,6 +48,7 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 
 - Use `mono-wrap` for long content. Limit `mono-ellipsis` to secondary text whose full value is accessible. Use `mono-scroll` on nested scrollers for thin neutral thumbs. Preserve monochrome text selection.
 - When panels help group content, start with 20px padding and 12px between panels. Use `mono-title` on large headings and `mono-inset` on concentric edges. Check line breaks and spacing with the actual font loaded.
+- For compact rows with an image and text, start with 8px padding on all sides and an 8–12px gap. Center the text block vertically. Match the inset around the image on three sides and set `--inset` to that padding when using `mono-inset`.
 - Reserve image space with `mono-media` or intrinsic dimensions. Keep related crops consistent, preserve the subject and contain images that must remain complete. Use meaningful alt text and a same-size fallback.
 - When using charts, distinguish grayscale series with direct labels, patterns or line styles. Provide a readable summary and make values accessible without hover.
 

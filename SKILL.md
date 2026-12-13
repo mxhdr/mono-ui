@@ -26,12 +26,12 @@ For implementation, adapt `assets/theme.css` and the relevant examples in `asset
 - **Type.** Manrope at 400, 500 and 600. Use 14px body text. Start with 12, 13, 14, 16, 20 and 28px and adapt display sizes to the composition. Balance large headings with slightly tighter tracking. An italic serif can emphasize an opening headline or phrase. Use sentence case and tabular digits.
 - **Browser tab titles.** When a title needs a separator, use a spaced slash (` / `) or a simple hyphen (` - `). Avoid em dashes.
 - **Icons.** Prefer native 16px Octicons in controls. Align icons, labels and badges by eye at actual size. Use icons for recognition. Skip emoji icons and tinted icon tiles.
-- **Spacing.** Use a 4px spacing rhythm. Start with 24px outer gutters (16px on mobile) where appropriate. Aim for 36px controls and 44px touch targets.
+- **Spacing.** Use a 4px spacing rhythm. Balance padding around the whole group and keep related items close together. Start with 24px outer gutters (16px on mobile) where appropriate. Aim for 36px controls and 44px touch targets.
 - **Responsive layout.** Size controls to their content. Preserve the intended hierarchy as space changes. Keep essential content and actions accessible. Let long text wrap before controls collide.
 
 ## Interaction defaults
 
-- Use the shared motion tokens. Press the whole button to 98% and ease back. Keep hover, press and focus transitions at 150ms. Avoid bounce and overshoot.
+- Use the shared motion tokens. Press the whole button to 98% and ease back. Soften solid primary fills slightly on hover without reversing contrast. Fade glass and ghost button colors over 200ms in both directions. Keep other hover, press and focus transitions at 150ms. Avoid bounce and overshoot.
 - Animate opening and closing from the current position, even during rapid reversals. Keep surrounding content stable. Respect reduced motion.
 - Fade dialogs and backdrops together in place. Keep the entire dialog intact until invisible. See the dialog recipe in `references/components.md`.
 - Keep keyboard focus visible. Keep selected and expanded states clear as hover and focus move elsewhere. Reserve press and pointer cues for real actions.
