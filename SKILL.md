@@ -42,7 +42,7 @@ Resolve resource paths relative to this SKILL.md. Read only the files relevant t
 | Density | Balanced: 36px controls, 44px table rows. |
 | Press | Use `mono-press` on buttons and pill tabs. Scale the entire control uniformly from its center to 0.98 while held, then ease back to 1 on release. No spring, overshoot, translation or layered press effects. |
 | Tabs | Use `mono-pill`. Fade the fill in place. Keep content stationary and each capsule at its own natural width. |
-| Focus | Use `mono-field` for inputs and dropdown triggers. Share one 1px inset stroke and 150ms ease-out transition across search, text fields and dropdowns. Use `--control-stroke` (dark gray in dark mode, near-black in light). Activate fields on focus and `mono-trigger` only while expanded. Keep keyboard focus distinct. |
+| Focus | Use `mono-field` for inputs and dropdown triggers. Share one 1px inset stroke and 150ms ease-out transition across search, text fields and dropdowns. Use `--control-stroke` (`#505050` in dark mode, near-black in light). Activate fields on focus and `mono-trigger` only while expanded. Keep keyboard focus distinct. |
 | Dropdowns | Use a styled Base UI Select for values or DropdownMenu for actions. Style the popup and every item. Fade with 4px vertical travel only. Keep width and horizontal position steady through dismissal. Never leave a browser-native picker. |
 | Errors | Group the message and recovery action with 12px of space. Center them vertically side by side, then stack and left-align when space runs out. |
 | Inline expansion | Use `assets/components/disclosure.tsx` or equivalent for expandable rows, accordions and inline details. Animate height, fade and chevron together in both directions. Keep adjacent columns fixed. |

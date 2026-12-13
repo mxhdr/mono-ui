@@ -80,6 +80,8 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 - Prefer browser or router scroll restoration. For custom scrollers, save position per history entry and container before leaving. Restore on Back or Forward after content is ready. For changing or virtualized lists use a stable item key and offset. Stop if the user scrolls. Avoid double restoration. Preserve the underlying offset across overlays, respect fragment targets and start genuinely new views at the top.
 
 ## Repeated input and cancellation
+- Test Escape, outside press and history changes immediately after activation, before the first animation frame. Cancel pending opens on dismissal so an older event cannot reopen the popup. Dismiss stale overlays when the view changes.
+- When clearing a search or changing views hides a filter, clear its state and URL parameter too, or keep a visible way to inspect and reset the filter.
 - Keep reversible controls responsive during transitions. Use functional state updates or the primitive’s current state. Accept distinct presses without debouncing. Ignore held-key auto-repeat on single toggles while keeping arrow navigation and typing intact.
 - Restore focus before making a focused region inert. Rapidly open another layer while the first closes. Old completion handlers must not steal focus, unlock the wrong layer or remove the new panel.
 - For a single submission, guard against reentry synchronously before awaiting work. Release the guard on failure and support retry. For replaceable reads, abort superseded requests or ignore stale results including errors and cleanup. Clear delayed indicators on unmount.

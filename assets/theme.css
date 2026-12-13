@@ -95,7 +95,7 @@
 @custom-variant mono-enabled (&:not(:disabled, [aria-disabled="true"], [data-disabled]));
 
 .dark {
-  --control-stroke: #606060;
+  --control-stroke: #505050;
   --shadow-float: 0 6px 20px rgb(0 0 0 / .22);
   --shadow-dialog: 0 16px 40px rgb(0 0 0 / .32);
   --scroll-thumb: #686868;
