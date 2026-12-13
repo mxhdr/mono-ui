@@ -1,6 +1,6 @@
 # Component recipes
 
-Use the patterns that fit the interface. Class names refer to `assets/theme.css`. Match their visual behavior when using other styling systems.
+Consult a recipe only after deciding the interface needs that component. Its placement and surrounding layout come from the brief. Class names refer to `assets/theme.css`. Match their visual behavior when using other styling systems.
 
 ## Controls and icons
 
@@ -11,7 +11,7 @@ Use the patterns that fit the interface. Class names refer to `assets/theme.css`
 
 ## Fields and menus
 
-- Give fields a clear label. Use `glass mono-field` on the input or its wrapper. Transition the existing stroke on focus. Remove competing rings only when visible keyboard focus remains. Use 14px hints and 16px editable text on touch devices.
+- Give fields a clear label. Use `glass mono-field` on the input or its wrapper. Transition the existing 1px inset stroke on focus. Search and open dropdowns share `--control-stroke` (#505050 in dark mode). Remove competing rings only when visible keyboard focus remains. Use 14px hints and 16px editable text on touch devices.
 - Use `mono-native` for date, number, time and file fields. Keep native affordances, readable autofill and theme-appropriate color schemes.
 - Use an accessible Select for choices and a menu for actions. Apply `mono-field mono-trigger glass mono-press` to the trigger. Tie the active stroke to expansion. After selection or dismissal the stroke returns to idle even if the trigger regains focus.
 - Use `glass-overlay mono-menu mono-popup rounded-card p-1` and `mono-option rounded-inner`. Reserve space for checkmarks. Keep highlighted, selected and disabled states distinct. Context menus follow the same styling and need a visible alternative on touch.
@@ -19,9 +19,9 @@ Use the patterns that fit the interface. Class names refer to `assets/theme.css`
 
 ## Tables and disclosures
 
-- Use `mono-table` and `mono-row`. Keep headers muted at 12px, cells padded 12px horizontally and numeric columns end-aligned with `mono-number`. Paint one continuous highlight across cells. Keep dividers clear of rounded corners.
-- Use `mono-list` for lists. Keep noninteractive items still. A faint table highlight can help readers follow values across columns.
-- Move secondary columns into expandable details on narrow screens. Keep any horizontal scrolling inside the table region.
+- Use `mono-table` and `mono-row` with 44px rows and 6px vertical gaps. Fade the rounded highlight evenly in both directions. Keep headers muted at 12px, cells padded 12px horizontally and numeric columns end-aligned with `mono-number`. Paint one continuous highlight across cells. Keep dividers clear of rounded corners.
+- Use `mono-list` for compact lists with 2px gaps. Keep noninteractive items still. A faint table highlight can help readers follow values across columns.
+- If secondary columns crowd a narrow screen, consider expandable details. Keep any horizontal scrolling inside the table region.
 - For inline expansion use `assets/components/disclosure.tsx` or equivalent. Keep the panel mounted while height, opacity and chevron animate together over 200ms. Clip the inner wrapper and put padding inside it so closed details take no space. Keep collapsed content out of the tab order.
 - Use `mono-expandable` with stable column widths. Animate inside a cell or a full-width detail region. Keep adjacent values aligned as the following rows move.
 
@@ -37,9 +37,9 @@ Use the patterns that fit the interface. Class names refer to `assets/theme.css`
 ## Layout and media
 
 - Use `mono-wrap` for long content. Limit `mono-ellipsis` to secondary text whose full value is accessible. Use `mono-scroll` on nested scrollers for thin neutral thumbs. Preserve monochrome text selection.
-- Use `mono-title` on large headings and `mono-inset` on concentric edges. Check line breaks and spacing with the actual font loaded.
+- When panels help group content, start with 20px padding and 12px between panels. Use `mono-title` on large headings and `mono-inset` on concentric edges. Check line breaks and spacing with the actual font loaded.
 - Reserve image space with `mono-media` or intrinsic dimensions. Keep related crops consistent, preserve the subject and contain images that must remain complete. Use meaningful alt text and a same-size fallback.
-- Distinguish grayscale chart series with direct labels, patterns or line styles. Provide a readable summary and make values accessible without hover.
+- When using charts, distinguish grayscale series with direct labels, patterns or line styles. Provide a readable summary and make values accessible without hover.
 
 ## Feedback and copy
 

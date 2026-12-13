@@ -4,7 +4,7 @@ Use these questions when reviewing a generated interface. Prioritize problems th
 
 | Ask | Look for |
 |---|---|
-| Can someone tell what to do first? | A generic introduction, interchangeable feature boxes or metrics that push the task out of view. |
+| Does the layout fit the brief? | A familiar arrangement carried over from another design, or sections with no purpose here. |
 | What could disappear without losing meaning? | Nested cards, unnecessary borders, repeated subtitles, decorative icons and badges. |
 | Does the content earn trust? | Invented claims, fake activity, filler copy or unlabeled sample data. |
 | Is the hierarchy clear without color? | Competing primary actions, faint labels, inconsistent spacing or status conveyed by color alone. |

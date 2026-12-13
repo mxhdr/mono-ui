@@ -6,13 +6,13 @@ If you swapped out the logo and the headings, could you tell what the product do
 
 AI-generated interfaces often look finished before anyone has decided what belongs on the screen. `mono-ui` asks Codex to start with the task, choose a layout around it, and check the result in a browser.
 
-![The same controls in dark and light mode, showing a hovered row and an open menu](preview.png)
+![Monochrome type, icons and control states in dark and light themes](preview.png)
 
 ## Questions worth asking about an AI-generated interface
 
 ### Why does every screen look the same?
 
-A large headline, a row of numbers and three matching cards can fit almost any prompt. Which of them helps someone do the thing they came here for? The skill asks Codex to put that task first and leave out sections it can't justify.
+Sometimes the brief already gives you the layout. “Put the image first and keep the caption next to it” is enough. When the arrangement is open, Codex looks at what people need to see, read or do and chooses the structure from there. The examples show how individual pieces look and behave. Their placement is up to the design.
 
 ### Where should I look first?
 
@@ -28,7 +28,7 @@ A screenshot can hide a lot. Does the action work? Can someone finish it with a 
 
 ### Does it hold up outside the preview?
 
-Try the longest name in the list. Open a menu near the edge of a narrow screen. Switch themes and check whether you can still see keyboard focus. These are the kinds of checks the skill asks for before calling the work done.
+Try a label twice as long as the original. Open a menu near the edge of a narrow screen. Switch themes and check whether you can still see keyboard focus. These are the kinds of checks the skill asks for before calling the work done.
 
 ## Install in Codex
 

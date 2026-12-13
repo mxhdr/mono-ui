@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import { ChevronRightIcon } from "@primer/octicons-react";
 
-/** Place inside a table cell or list item. Keep the detail mounted for both directions. */
+/** Keep the detail mounted for both directions. */
 export function Disclosure({ label, children }: { label: ReactNode; children: ReactNode }) {
   const id = useId();
   const panel = useRef<HTMLDivElement>(null);
