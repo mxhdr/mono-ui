@@ -39,7 +39,8 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 
 ## Dialogs
 
-- Keep the heading and close control aligned. Use spacing first. If the body needs separation, add one inset 1px line below the header with `mono-divider`. A second line can separate a distinct action area. Skip dividers in simple prompts.
+- Align the heading and close control. Place `<hr className="mono-divider" />` immediately after the header inside the dialog padding. Keep the line below the entire header, including any subtitle. Use it for short text, lists and forms alike.
+- Use the same divider above a separate action footer. Keep inline actions with their content. Let the divider supply the 16px spacing on each side without adding a parent gap or a second border.
 - Fade `mono-modal` and `mono-scrim` together in place, 160ms in and 120ms out. Animate opacity alone. Keep the panel size, position and content stable. Remove stock zoom, slide and independent child exits.
 - Separate visibility from displayed content. Set the content when opening. On close change only the open flag. Keep the title, body, actions and values mounted through the last visible frame. Reset after the primitive finishes closing or on the next open. Avoid timers and ignore stale cleanup after reopening.
 - Test close button, Escape, outside press where allowed and actions that dismiss. Check mid-exit for an empty shell or height jump, then reopen quickly and verify focus and content.

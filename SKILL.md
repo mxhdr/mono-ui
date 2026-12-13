@@ -22,6 +22,7 @@ For implementation, adapt `assets/theme.css` and the relevant examples in `asset
 - **Palette.** Dark first, with a light theme. Use neutral grays, a near-black base and small tonal steps between surfaces. Reserve color for meaningful status and imagery. Keep decorative accents monochrome.
 - **Hierarchy.** Use size, space and contrast to emphasize what matters most. If a primary action is warranted, use white in dark mode and near-black in light mode. Avoid nested cards, gradients, glows and decorative badges.
 - **Surfaces.** Use faint 1px inset strokes and subtle translucency. Reserve blur and soft shadows for floating layers. Give dialogs more depth than menus.
+- **Dialog separators.** Put one subtle 1px horizontal divider directly below every dialog header, even when the body is short. Align both ends with the content edges. Add a second divider above a separate action footer.
 - **Shape.** Pill controls and badges, 14px panels and overlays, 10px inner elements. For closely nested curves subtract the inset from the outer radius.
 - **Type.** Manrope at 400, 500 and 600. Use 14px body text. Start with 12, 13, 14, 16, 20 and 28px and adapt display sizes to the composition. Balance large headings with slightly tighter tracking. An italic serif can emphasize an opening headline or phrase. Use sentence case and tabular digits.
 - **Browser tab titles.** When a title needs a separator, use a spaced slash (` / `) or a simple hyphen (` - `). Avoid em dashes.
@@ -42,6 +43,6 @@ For implementation, adapt `assets/theme.css` and the relevant examples in `asset
 For a full build, inspect every reachable view and distinct component variant in the running interface, including responsive alternatives and overlays. For a small change, check the affected components and nearby interactions.
 
 1. Compare the result with the original request. Does the composition make the intended content or action easy to find? Remove anything included only because an example had it. Check dark and light themes at desktop and phone widths. Look for clipping, weak hierarchy, misalignment, layout shifts and awkward wrapping. Try long labels and increased zoom.
-2. Exercise pointer, keyboard and touch interactions. Check relevant hover, focus, pressed, disabled, loading, empty and error states. Verify dismissal and focus return.
+2. Exercise pointer, keyboard and touch interactions. Check relevant hover, focus, pressed, disabled, loading, empty and error states. In each dialog, confirm the header divider is visible and aligned. Verify dismissal and focus return.
 3. Watch transitions in both directions. Stress-test repeatable controls with rapid clicks, taps and key presses. Reverse transitions, switch targets and resize during motion. Use safe test data for consequential actions. Check for jumps, stuck layers or lost focus. Verify reduced motion. Screenshots alone cannot confirm animation.
 4. Fix UI issues and repeat the affected checks. Report any untested states. For a quick source review, optionally run `node "<skill directory>/scripts/audit.ts" <source paths>` with Node 22.18+.
