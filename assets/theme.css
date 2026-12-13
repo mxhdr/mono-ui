@@ -84,6 +84,7 @@
   --motion-feedback: 150ms;
   --motion-page: 150ms;
   --motion-dialog: 160ms;
+  --motion-dialog-exit: 120ms;
   --motion-exit: 160ms;
   --motion-popup: 200ms;
   --motion-panel: 220ms;
@@ -362,10 +363,22 @@ tr.mono-row { background-color: transparent; }
     --mono-x: 0px;
     --mono-y: -4px;
   }
-  .mono-modal { --mono-scale: .97; --mono-y: 6px; }
-  .mono-modal, .mono-scrim { --mono-duration: var(--motion-dialog); }
+  .mono-modal, .mono-scrim {
+    opacity: 1;
+    transition: opacity var(--motion-dialog) var(--ease-enter);
+  }
+  :is(.mono-modal, .mono-scrim):is([data-starting-style], [data-ending-style], [data-state="closed"]) {
+    opacity: 0;
+  }
+  :is(.mono-modal, .mono-scrim):is([data-ending-style], [data-state="closed"]) {
+    transition-duration: var(--motion-dialog-exit);
+    transition-timing-function: var(--ease-exit);
+  }
+  @starting-style {
+    .mono-modal, .mono-scrim { opacity: 0; }
+  }
   .mono-drawer { --mono-x: -100%; --mono-duration: var(--motion-panel); }
-  :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer) {
+  :is(.mono-popup, .mono-drawer) {
     transition-property: opacity, scale, translate;
     transition-duration: var(--mono-duration, var(--motion-popup));
     transition-timing-function: var(--ease-enter);
@@ -373,17 +386,17 @@ tr.mono-row { background-color: transparent; }
     scale: 1;
     translate: 0 0;
   }
-  :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer):is([data-starting-style], [data-ending-style], [data-state="closed"]) {
+  :is(.mono-popup, .mono-drawer):is([data-starting-style], [data-ending-style], [data-state="closed"]) {
     opacity: 0;
     scale: var(--mono-scale, 1);
     translate: var(--mono-x, 0px) var(--mono-y, 0px);
   }
-  :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer):is([data-ending-style], [data-state="closed"]) {
+  :is(.mono-popup, .mono-drawer):is([data-ending-style], [data-state="closed"]) {
     transition-duration: var(--motion-exit);
     transition-timing-function: var(--ease-exit);
   }
   @starting-style {
-    :is(.mono-popup, .mono-modal, .mono-scrim, .mono-drawer) {
+    :is(.mono-popup, .mono-drawer) {
       opacity: 0;
       scale: var(--mono-scale, 1);
       translate: var(--mono-x, 0px) var(--mono-y, 0px);
@@ -401,6 +414,9 @@ tr.mono-row { background-color: transparent; }
     animation: none;
   }
 }
+
+/* Optional section boundary inside the dialog padding. */
+.mono-divider { border: 0; border-block-start: 1px solid var(--line); margin-block: 16px; }
 
 /* Elevation and nested geometry. */
 .mono-modal, .mono-drawer { --overlay-shadow: var(--shadow-dialog); }

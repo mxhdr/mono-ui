@@ -32,6 +32,7 @@ For implementation, adapt `assets/theme.css` and the relevant examples in `asset
 
 - Use the shared motion tokens. Press the whole button to 98% and ease back. Keep hover, press and focus transitions at 150ms. Avoid bounce and overshoot.
 - Animate opening and closing from the current position, even during rapid reversals. Keep surrounding content stable. Respect reduced motion.
+- Fade dialogs and backdrops together in place. Keep the entire dialog intact until invisible. See the dialog recipe in `references/components.md`.
 - Keep keyboard focus visible. Style temporary and expanded states as carefully as resting states. Reserve press and pointer cues for real actions.
 - Give each action clear feedback. Make important information available by touch and keyboard. Preserve focus and scroll position when returning to a task.
 

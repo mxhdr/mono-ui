@@ -28,11 +28,17 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 ## Motion and overlays
 
 - Use one transition per surface. Keep the element mounted through exit and allow it to reverse immediately. Avoid competing library animations. Map the primitive's open and close states to the theme selectors.
-- Use `mono-modal` with `mono-scrim`. Over 160ms fade the entire backdrop evenly while the dialog rises 6px and scales from 97%. Keep centering on a separate wrapper.
 - Use `mono-collapse` for an in-flow panel and `mono-drawer` for an overlay. Animate width or slide from the appropriate edge over 220ms. Keep panel contents from rewrapping during motion.
 - Use `mono-page` for a 150ms fade on incoming content. Keep persistent controls stationary. Avoid replaying the entrance on ordinary updates.
 - Outside press and Escape dismiss the top eligible layer. Prevent click-through and accidental loss of edits. Return focus to a useful control. Avoid scroll jumps or leftover backdrops. Restore the previous reading position on return.
 - For reordering, use `mono-handle` and `mono-drop` with visible insertion lines. Follow the pointer directly and animate displaced items with `mono-reorder`. Support cancellation and a keyboard alternative.
+
+## Dialogs
+
+- Keep the heading and close control aligned. Use spacing first. If the body needs separation, add one inset 1px line below the header with `mono-divider`. A second line can separate a distinct action area. Skip dividers in simple prompts.
+- Fade `mono-modal` and `mono-scrim` together in place, 160ms in and 120ms out. Animate opacity alone. Keep the panel size, position and content stable. Remove stock zoom, slide and independent child exits.
+- Separate visibility from displayed content. Set the content when opening. On close change only the open flag. Keep the title, body, actions and values mounted through the last visible frame. Reset after the primitive finishes closing or on the next open. Avoid timers and ignore stale cleanup after reopening.
+- Test close button, Escape, outside press where allowed and actions that dismiss. Check mid-exit for an empty shell or height jump, then reopen quickly and verify focus and content.
 
 ## Layout and media
 
