@@ -5,7 +5,7 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 ## Input and layout
 - Use a pointer for enabled actions, text cursor for editable text, grab/grabbing for draggable handles and the correct resize axis on splitters. Plain rows keep the default cursor. Match the cursor to the clickable area.
 - Prefer native disabled attributes. For custom controls guard click, Enter, Space and any shortcuts in logic. ARIA alone does not prevent activation. Apply the disabled treatment once on the control, with `--disabled-opacity` and a not-allowed cursor. Keep explanations readable outside it. Use `mono-enabled:hover:*` in the Tailwind theme. Preserve focus for temporary loading states and reserve the original label width.
-- Only apply hover styling on hover-capable pointers. On hybrid devices use the primitive's pointer type to clear hover after touch. Suppress tap flash only on controls with visible pressed feedback. Keep touch targets at least 44px, allow zoom and leave text selection intact.
+- Provide touch and keyboard access to information revealed on hover. Restrict hover styling to hover-capable pointers. On hybrid devices use the primitive's pointer type to clear hover after touch. Suppress tap flash only on controls with visible pressed feedback. Keep touch targets at least 44px, allow zoom and leave text selection intact.
 - Use `mono-cluster` for icon-label pairs. Compare the visual centers of glyphs, badges, digits and text at actual size. Adjust shared line height, padding or icon choice before adding offsets. Use `mono-number` on numeric headers and values.
 - Reserve a stable scrollbar gutter on the scrolling container. Avoid double compensation by scroll-lock libraries. Compare the position of persistent content before opening and after closing overlays. Use font metric adjustment or a matched fallback for web fonts. Reserve image dimensions and keep skeletons and pending actions the same size as their content.
 - Give flex and grid children room to shrink with min-width: 0 and minmax(0, 1fr). Wrap action groups and use `mono-wrap` for long text. Use `mono-ellipsis` only for secondary labels with a keyboard and touch accessible way to see the full value. Keep important identifiers and errors readable. Contain wide tables in a local scroll region.
@@ -81,10 +81,9 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 
 ## Repeated input and cancellation
 - Test Escape, outside press and history changes immediately after activation, before the first animation frame. Cancel pending opens on dismissal so an older event cannot reopen the popup. Dismiss stale overlays when the view changes.
-- When clearing a search or changing views hides a filter, clear its state and URL parameter too, or keep a visible way to inspect and reset the filter.
 - Keep reversible controls responsive during transitions. Use functional state updates or the primitive’s current state. Accept distinct presses without debouncing. Ignore held-key auto-repeat on single toggles while keeping arrow navigation and typing intact.
-- Restore focus before making a focused region inert. Rapidly open another layer while the first closes. Old completion handlers must not steal focus, unlock the wrong layer or remove the new panel.
-- For a single submission, guard against reentry synchronously before awaiting work. Release the guard on failure and support retry. For replaceable reads, abort superseded requests or ignore stale results including errors and cleanup. Clear delayed indicators on unmount.
+- When a focused control disappears or becomes inert, move focus to a logical surviving control unless the user already moved it. Prevent stale cleanup from stealing focus or unlocking another layer.
+- For actions with side effects, guard against duplicate activation from the same gesture, including fast completions. Allow deliberate repeats and retries. For replaceable reads, abort superseded requests or ignore stale results including errors and cleanup. Clear delayed indicators on unmount.
 - Cancel a drag on pointer cancellation or lost capture. Check rapid switches between targets, Escape during dismissal and release outside the starting control.
 
 ## Reordering
@@ -122,6 +121,8 @@ Adapt these recipes to the project’s own primitives. For shadcn with Base UI, 
 - Menu items that open a follow-up, and in-progress labels, end with `…`.
 
 ## Data and navigation
-- Filters, tabs and pagination live in the URL.
+- Keep shareable view state in the URL. Validate restored values against the current view and available data. Reset incompatible choices and keep active constraints discoverable.
+- Treat optional persistence as fallible. If reading or saving preferences fails, keep the interface usable with in-memory defaults.
+- For free-text search, derive matching and visible state from the same normalized query. Treat whitespace alone as empty and support meaningful display formats alongside raw values. Preserve significant characters and the user's input.
 - Links are `<Link>`, actions are `<button>`.
 - Server Components by default; `"use client"` only on the interactive leaf.
