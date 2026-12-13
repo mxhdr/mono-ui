@@ -6,7 +6,8 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 
 - Keep primary buttons light in dark mode and dark in light mode. Use `--primary-hover` for a small shift toward the background and keep the label color unchanged.
 - Pair `mono-fade` with `mono-press` on glass and ghost buttons for a 200ms fill and label fade. Keep ghost buttons borderless.
-- If a text-only button could pass for a label, use the `outline` variant (`mono-outline` with `mono-press`). Keep a muted 1px inset stroke visible at rest. On hover, ease only the stroke color. Keep keyboard focus distinct and leave inline links unboxed.
+- If a button could pass for a label or static content, use the `outline` variant (`mono-outline` with `mono-press`). Keep a muted 1px inset stroke visible at rest. On standalone text buttons, ease only the stroke color on hover. Keep keyboard focus distinct and leave inline links unboxed.
+- Stack full-row buttons in `mono-button-list` with an 8px gap between hit areas. Apply `mono-row mono-outline mono-press` and padding to the same button so the stroke, hover fill and press effect share one rounded edge. Move the pointer through the gap and verify neither button is hovered there.
 - Use `mono-press` once on the whole control. Keep label weight, padding and icon size constant across states. Center icon and label with `mono-cluster`, an 8px gap and 20px line height.
 - Use `@primer/octicons-react` with opaque currentColor. Choose the native 16px or 24px drawing. Preserve filled paths without extra strokes. Fade the whole SVG together. Check joins at 100% zoom and avoid fractional placement or persistent scaling.
 - For `mono-pill`, use `aria-selected` on tabs, `aria-current="page"` on the current page link and `aria-pressed` on toggle buttons. Keep the toggle label stable. The active fill stays visible when focus moves away.
@@ -24,7 +25,7 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 ## Tables and disclosures
 
 - Use `mono-table` and `mono-row` with 44px rows and 6px vertical gaps. Fade the rounded highlight evenly in both directions. Keep headers muted at 12px, cells padded 12px horizontally and numeric columns end-aligned with `mono-number`. Paint one continuous highlight across cells. Keep dividers clear of rounded corners.
-- Use `mono-list` for compact lists with 2px gaps. Keep noninteractive items still. A faint table highlight can help readers follow values across columns.
+- Reserve `mono-list` and its 2px gaps for compact content lists. Keep noninteractive items still. A faint table highlight can help readers follow values across columns.
 - If secondary columns crowd a narrow screen, consider expandable details. Keep any horizontal scrolling inside the table region.
 - For inline expansion use `assets/components/disclosure.tsx` or equivalent. Keep the panel mounted while height, opacity and chevron animate together over 200ms. Clip the inner wrapper and put padding inside it so closed details take no space. Keep collapsed content out of the tab order.
 - Use `mono-expandable` with stable column widths. Animate inside a cell or a full-width detail region. Keep adjacent values aligned as the following rows move.
