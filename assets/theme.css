@@ -231,9 +231,10 @@ svg[data-component="Octicon"] {
   border-radius: 9999px;
   min-inline-size: max-content;
 }
-.mono-pill:is([aria-selected="true"], [aria-current="page"], [data-active]) {
+.mono-pill:is([aria-selected="true"], [aria-current="page"], [aria-pressed="true"], [data-active]) {
   background-color: var(--glass-hover);
   box-shadow: inset 0 0 0 1px var(--line);
+  @media (forced-colors: active) { text-decoration: underline; text-underline-offset: 3px; }
 }
 .mono-field {
   border: 0;
