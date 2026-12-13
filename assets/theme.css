@@ -36,7 +36,10 @@
   --chart-3: #737373;
   --chart-4: #9a9a9a;
   --chart-5: #c2c2c2;
-  --radius: 0.625rem;
+  --corner-small: 10px;
+  --corner-medium: 14px;
+  --corner-pill: 9999px;
+  --radius: var(--corner-small);
   --font-app: var(--font-manrope, "Manrope Variable"), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -84,7 +87,7 @@
   --scroll-thumb: #878787;
   --scroll-hover: #666666;
   --motion-feedback: 150ms;
-  --motion-slider: 65ms;
+  --motion-tab: 200ms;
   --motion-button-fade: 200ms;
   --motion-page: 150ms;
   --motion-dialog: 160ms;
@@ -135,8 +138,11 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --font-sans: var(--font-app);
-  --radius-card: 14px;
-  --radius-inner: 10px;
+  --radius-card: var(--corner-medium);
+  --radius-inner: var(--corner-small);
+  --radius-small: var(--corner-small);
+  --radius-medium: var(--corner-medium);
+  --radius-pill: var(--corner-pill);
 }
 
 /* Static surface: cards and panels. */
@@ -233,7 +239,7 @@ svg[data-component="Octicon"] {
   .mono-press:active:not(:disabled, [data-disabled], [aria-disabled="true"]) { scale: .98; }
 }
 .mono-pill {
-  border-radius: 9999px;
+  border-radius: var(--corner-pill);
   min-inline-size: max-content;
 }
 .mono-pill:is([aria-selected="true"], [aria-current="page"], [aria-pressed="true"], [data-active]) {
@@ -242,6 +248,46 @@ svg[data-component="Octicon"] {
   @media (forced-colors: active) { text-decoration: underline; text-underline-offset: 3px; }
 }
 
+/* Shared indicator for horizontal tabs. Keep the pointer targets stationary. */
+.mono-tabs {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  gap: 4px;
+  padding: 4px;
+  overflow-x: auto;
+  border-radius: var(--corner-pill);
+  background: var(--glass);
+}
+.mono-tabs [role="tab"] {
+  position: relative;
+  border-radius: var(--corner-pill);
+  color: var(--muted-foreground);
+  transition: color var(--motion-feedback), background-color var(--motion-feedback);
+}
+.mono-tabs [role="tab"][aria-selected="true"] { color: var(--foreground); }
+.mono-tab-thumb {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: var(--active-tab-top);
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  transform: translateX(var(--active-tab-left));
+  border-radius: var(--corner-pill);
+  background: var(--glass-hover);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mono-tab-thumb { transition: transform var(--motion-tab) var(--ease-enter), width var(--motion-tab) var(--ease-enter); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mono-tabs [role="tab"][aria-selected="false"]:enabled:hover { background-color: var(--glass-hover); color: var(--foreground); }
+}
+@media (forced-colors: active) {
+  .mono-tab-thumb { outline: 1px solid Highlight; outline-offset: -1px; }
+}
 .mono-field-group { display: grid; gap: 8px; min-inline-size: 0; }
 .mono-trigger { transition: background-color var(--motion-feedback) var(--ease-enter), box-shadow var(--motion-feedback) var(--ease-enter); }
 .mono-trigger:active:not(:disabled, [aria-disabled="true"], [data-disabled]) { background-color: var(--glass-hover); }
@@ -287,7 +333,7 @@ svg[data-component="Octicon"] {
   }
 }
 
-/* The native input owns the value. Only its presentation interpolates. */
+/* Keep the thumb, fill and native input synchronized during a drag. */
 .mono-range { position: relative; display: grid; align-items: center; min-height: 32px; margin-inline: 8px; }
 .mono-range input { width: 100%; margin: 0; cursor: pointer; }
 @media (forced-colors: none) {
@@ -299,7 +345,6 @@ svg[data-component="Octicon"] {
     height: 5px;
     width: var(--progress);
     background: var(--foreground);
-    transition: width var(--motion-slider) var(--ease-enter);
   }
   .mono-range > i {
     position: absolute;
@@ -309,11 +354,11 @@ svg[data-component="Octicon"] {
     height: 15px;
     border-radius: 50%;
     background: var(--foreground);
-    transition: inset-inline-start var(--motion-slider) var(--ease-enter);
   }
   .mono-range:dir(rtl) > i { translate: 50% 0; }
 }
 @media (pointer: coarse) { .mono-range { min-height: 44px; } }
+.mono-field:not(.mono-trigger) { border-radius: var(--corner-medium); }
 .mono-field {
   border: 0;
   box-shadow: inset 0 0 0 1px var(--line);
@@ -354,13 +399,13 @@ tr.mono-row > :last-child {
   .mono-option:not([data-disabled], [aria-disabled="true"], :disabled):hover,
   .mono-row:not(tr):is(a[href], button, [data-interactive="true"]):not(:disabled, [aria-disabled="true"], [data-disabled]):hover,
   tr.mono-row:not([aria-disabled="true"], [data-disabled]):hover > * {
-    background-color: var(--glass-hover);
+    background-color: var(--dropdown-hover, var(--glass-hover));
   }
 }
 .mono-option:not([data-disabled], [aria-disabled="true"], :disabled):is([data-highlighted], :focus-visible, :active),
 .mono-row:not(tr):not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has(:focus-visible)),
 tr.mono-row:not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has(:focus-visible)) > * {
-  background-color: var(--glass-hover);
+  background-color: var(--dropdown-hover, var(--glass-hover));
 }
 
 :is(.mono-press, .mono-field, .mono-option, .mono-row, .mono-native, button, input, textarea, select):is(:disabled, [aria-disabled="true"], [data-disabled]) {
@@ -376,6 +421,26 @@ tr.mono-row:not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has
 .mono-table :is(th, td) { vertical-align: middle; }
 .mono-wrap { min-inline-size: 0; overflow-wrap: anywhere; }
 .mono-ellipsis { min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mono-dropdown {
+  background-color: var(--dropdown-bg, var(--glass-overlay));
+  color: var(--dropdown-fg, var(--popover-foreground));
+  border: 1px solid var(--input);
+  border-radius: var(--corner-medium);
+  padding: 5px;
+  min-inline-size: min(180px, var(--available-width, 100vw));
+  box-shadow: var(--shadow-float);
+}
+.mono-dropdown .mono-option {
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.mono-dropdown .mono-option span + span {
+  margin-left: auto;
+}
+@media (prefers-reduced-transparency: reduce) { .mono-dropdown { background-color: var(--popover); } }
 .mono-menu {
   max-inline-size: min(100vw - 16px, var(--available-width, 100vw));
   max-block-size: min(100dvh - 16px, var(--available-height, 100dvh));

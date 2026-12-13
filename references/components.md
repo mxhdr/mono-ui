@@ -9,18 +9,18 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 - If a standalone text-only button could pass for a label, use the `outline` variant (`mono-outline` with `mono-press`). Keep a muted 1px inset stroke visible at rest. On hover, ease only the stroke color. Keep keyboard focus distinct and leave inline links unboxed.
 - Use `mono-press` once on the whole control. Keep label weight, padding and icon size constant across states. Center icon and label with `mono-cluster`, an 8px gap and 20px line height.
 - In React, prefer `@primer/octicons-react` with opaque currentColor. Choose the native 16px or 24px drawing. Preserve filled paths without extra strokes. Fade the whole SVG together. Check joins at 100% zoom and avoid fractional placement or persistent scaling.
-- For `mono-pill`, use `aria-selected` on tabs, `aria-current="page"` on the current page link and `aria-pressed` on toggle buttons. Keep the toggle label stable. The active fill stays visible when focus moves away.
-- Give tabs natural widths and equal heights. Fade the active fill in place without stretching a shared indicator. Let long tab groups scroll locally.
+- For `mono-pill`, use `aria-current="page"` on the current page link and `aria-pressed` on toggle buttons. Keep the toggle label stable. The active fill stays visible when focus moves away.
+- Use `mono-tabs` with one `mono-tab-thumb` on the tab list indicator. Slide it to the selected tab over 200ms. Keep tab targets stationary with a 4px gap. Fade hover only on unselected tabs. Let long groups scroll locally.
 - Match cursors to actions. Keep hover effects on hover-capable pointers and provide visible pressed feedback on touch. Disable unavailable actions and apply the muted treatment once. Keep icon-only controls labeled.
 
 ## Fields and menus
 
 - Give fields a clear label. Use `mono-field-group` for an 8px gap between a stacked label and its control. Reserve space for validation feedback when it would shift nearby controls. Use `glass mono-field` on the input or its wrapper. Transition the existing 1px inset stroke on focus. Use `--control-stroke` for focused fields and expanded triggers. Remove competing rings only when visible keyboard focus remains. Use 14px hints and 16px editable text on touch devices.
 - Style native radio buttons and checkboxes with `mono-choice`. Use a solid dot or check for selection and keep the entire label clickable.
-- For sliders, place a native range input followed by `<i aria-hidden="true" />` inside `mono-range` and set `--progress` to the normalized percentage. Keep the value and step immediate. Ease the fill and thumb together over 65ms.
+- For sliders, place a native range input followed by `<i aria-hidden="true" />` inside `mono-range` and set `--progress` to the normalized percentage. Keep the value and step immediate. Track the pointer directly without delaying the thumb or fill.
 - Use `mono-native` for date, number, time and file fields. Keep native affordances, readable autofill and theme-appropriate color schemes. When the picker itself needs styling, use an accessible calendar or time selector in the same floating surface as menus. Support keyboard selection, dismissal and focus return.
 - Use a native select or accessible equivalent for a dropdown choice and a menu for actions. For custom controls, apply `mono-field mono-trigger glass` to the trigger. Keep the label and scale fixed through repeated clicks. Tie the active stroke to expansion. After selection or dismissal the stroke returns to idle even if the trigger regains focus.
-- Use `glass-overlay mono-menu mono-popup rounded-card p-1` and `mono-option rounded-inner`. Reserve space for checkmarks. Keep highlighted, selected and disabled states distinct. Context menus follow the same styling and need a visible alternative on touch.
+- Use one shared dropdown surface for menus and selects with separate triggers and keyboard semantics. See `assets/components/dropdown.tsx`. Scope color overrides to the popup. Reserve space for checkmarks. Keep highlighted, selected and disabled states distinct. Context menus follow the same styling and need a visible alternative on touch.
 - Anchor menus to a stable box. Keep the positioner separate from the animated surface. Fade with 4px vertical travel toward the trigger on exit and reverse on entry. Avoid horizontal motion and zoom. Keep menus within the viewport.
 
 ## Tables and disclosures
@@ -48,8 +48,8 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 
 ## Layout and media
 
-- Use `mono-wrap` for long content. Limit `mono-ellipsis` to secondary text whose full value is accessible. Use `mono-scroll` on nested scrollers for thin neutral thumbs. Preserve monochrome text selection.
-- When panels help group content, start with 20px padding and 12px between panels. Use `mono-title` on large headings and `mono-inset` on concentric edges. Check line breaks and spacing with the actual font loaded.
+- Use `mono-wrap` for long content. Limit `mono-ellipsis` to secondary text whose full value is accessible. Use `mono-scroll` on nested scrollers for thin neutral thumbs. Reserve a stable gutter for scrollable picker columns. Preserve monochrome text selection.
+- Use `--corner-small`, `--corner-medium` and `--corner-pill` for consistent rounding. When panels help group content, start with 20px padding and 12px between panels. Use `mono-title` on large headings and `mono-inset` on concentric edges. Check line breaks and spacing with the actual font loaded.
 - For compact rows with an image and text, start with 8px padding on all sides and an 8–12px gap. Center the text block vertically. Match the inset around the image on three sides and set `--inset` to that padding when using `mono-inset`.
 - Reserve image space with `mono-media` or intrinsic dimensions. Keep related crops consistent, preserve the subject and contain images that must remain complete. Describe informative images in context, use empty alt text for decorative images and reserve the same space for fallbacks.
 - When using charts, distinguish grayscale series with direct labels, patterns or line styles. Provide a readable summary and make values accessible without hover.

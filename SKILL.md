@@ -22,7 +22,7 @@ For implementation, adapt `assets/theme.css` and the relevant examples in `asset
 - **Palette.** Dark first, with a light theme. Use neutral grays, a near-black base and small tonal steps between surfaces. Reserve color for meaningful status and imagery. Keep decorative accents monochrome.
 - **Hierarchy.** Use size, space and contrast to emphasize what matters most. If a primary action is warranted, use white in dark mode and near-black in light mode. Avoid nested cards, gradients, glows and decorative badges.
 - **Surfaces.** Use faint 1px inset strokes and subtle translucency. Reserve blur and soft shadows for floating layers. Give dialogs more depth than menus.
-- **Shape.** Pill controls and badges, 14px panels and overlays, 10px inner elements. For closely nested curves subtract the inset from the outer radius.
+- **Shape.** Use small (10px) for inner elements, medium (14px) for text fields, panels and overlays, and pill for buttons, tabs and badges. For closely nested curves subtract the inset from the outer radius.
 - **Type.** Manrope at 400, 500 and 600. Use a 12, 13, 14, 16, 20 and 28px scale with 14px interface text. For sustained reading, allow larger text, comfortable line lengths and more line spacing. Balance large headings with slightly tighter tracking. Use sentence case and reserve tabular digits for values people compare.
 - **Browser tab titles.** When a title needs a separator, use a spaced slash (` / `) or a simple hyphen (` - `). Avoid em dashes.
 - **Icons.** Prefer native 16px Octicons in controls. Align icons, labels and badges by eye at actual size. Use icons for recognition. Skip emoji icons and tinted icon tiles.
