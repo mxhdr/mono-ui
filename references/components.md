@@ -4,6 +4,7 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 
 ## Controls and icons
 
+- If a text-only button could pass for a label, use the `outline` variant (`mono-outline` with `mono-press`). Keep a muted 1px inset stroke visible at rest. On hover, ease only the stroke color. Keep keyboard focus distinct and leave inline links unboxed.
 - Use `mono-press` once on the whole control. Keep label weight, padding and icon size constant across states. Center icon and label with `mono-cluster`, an 8px gap and 20px line height.
 - Use `@primer/octicons-react` with opaque currentColor. Choose the native 16px or 24px drawing. Preserve filled paths without extra strokes. Fade the whole SVG together. Check joins at 100% zoom and avoid fractional placement or persistent scaling.
 - Use `mono-pill` on tabs. Give labels natural widths and equal heights. Fade the active fill in place without stretching a shared indicator. Let long tab groups scroll locally.

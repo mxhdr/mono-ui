@@ -10,6 +10,7 @@ export const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground focus-visible:outline-primary-foreground shadow-[inset_0_0_0_1px_rgb(128_128_128/0.25)] mono-enabled:hover:bg-primary/90",
         secondary: "glass text-foreground mono-enabled:hover:bg-(--glass-hover)",
+        outline: "mono-outline text-foreground",
         ghost: "text-muted-foreground mono-enabled:hover:bg-(--glass-hover) mono-enabled:hover:text-foreground",
         destructive: "glass text-destructive mono-enabled:hover:bg-destructive/10",
         link: "min-h-0! p-0! text-foreground underline underline-offset-4",
