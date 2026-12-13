@@ -11,12 +11,11 @@ const rules: [name: string, pattern: RegExp][] = [
   ["all caps label", /(?<=["'`\s:])uppercase(?=["'`\s])/],
   ["transition-all", /\btransition-all\b|transition:\s*all\b/],
   ["focus removed", /\boutline-(none|hidden)\b(?!.*focus-visible:)/],
-  ["native picker (use styled Select)", /<select(?=[\s>])/],
   ["decorative motion", /\banimate-(bounce|ping)\b/],
   ["shadow (overlays only)", /\bshadow-(md|lg|xl|2xl)\b|\bdrop-shadow/],
   ["blur (use glass-overlay)", /\bbackdrop-blur/],
   ["text under 12px", /\btext-\[(?:[0-9]|1[01])px\]/],
-  ["click handler on non-control", /<(div|span|li)\b[^>]*\bonClick=/],
+  ["click handler on non-control", /<(div|span|li)\b[^>]*(?:\bonClick|\bonclick|@click|on:click)=/],
   ["dead link", /href=["']#["']/],
   ["zoom disabled", /user-scalable\s*=\s*no|maximum-?[sS]cale["']?\s*[:=]\s*1\b/],
   ["filler copy", /lorem ipsum|\b(seamless(ly)?|supercharge|unleash|unlock your|elevate your|revolutioni[sz]e|game.chang)/i],
@@ -28,7 +27,7 @@ function walk(path: string): string[] {
   if (statSync(path).isDirectory()) {
     return readdirSync(path).filter((n) => !skip.has(n)).flatMap((n) => walk(join(path, n)));
   }
-  return [".tsx", ".ts", ".jsx", ".js", ".css"].includes(extname(path)) ? [path] : [];
+  return [".tsx", ".ts", ".jsx", ".js", ".css", ".html", ".vue", ".svelte", ".astro"].includes(extname(path)) ? [path] : [];
 }
 
 const targets = process.argv.slice(2);
