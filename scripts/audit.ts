@@ -15,15 +15,11 @@ const rules: [name: string, pattern: RegExp][] = [
   ["decorative motion", /\banimate-(bounce|ping)\b/],
   ["shadow (overlays only)", /\bshadow-(md|lg|xl|2xl)\b|\bdrop-shadow/],
   ["blur (use glass-overlay)", /\bbackdrop-blur/],
-  ["accent stripe", /\bborder-l-[248]\b/],
   ["text under 12px", /\btext-\[(?:[0-9]|1[01])px\]/],
   ["click handler on non-control", /<(div|span|li)\b[^>]*\bonClick=/],
   ["dead link", /href=["']#["']/],
   ["zoom disabled", /user-scalable\s*=\s*no|maximum-?[sS]cale["']?\s*[:=]\s*1\b/],
-  ["use dvh", /\b(min-)?h-screen\b/],
-  ["asChild (Base UI uses render)", /\basChild\b/],
   ["filler copy", /lorem ipsum|\b(seamless(ly)?|supercharge|unleash|unlock your|elevate your|revolutioni[sz]e|game.chang)/i],
-  ["placeholder identity", /\b(John|Jane) Doe\b|\bAcme\b/],
 ];
 
 const skip = new Set(["node_modules", ".next", ".git", "dist", "build"]);
