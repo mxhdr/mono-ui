@@ -1,6 +1,8 @@
 /* Mono UI tokens for Tailwind v4 + shadcn. Merge into app/globals.css and keep the existing shadcn imports.
    Dark is the default: use next-themes with attribute="class" defaultTheme="dark" enableSystem={false}. */
 @import "tailwindcss";
+@import "./components.css";
+@import "./pickers.css";
 @source "./components";
 @custom-variant dark (&:is(.dark *));
 
@@ -224,7 +226,44 @@ svg[data-component="Octicon"] {
     background-color var(--button-fade, var(--motion-feedback)) var(--ease-enter),
     color var(--button-fade, var(--motion-feedback)) var(--ease-enter), opacity var(--motion-feedback) var(--ease-enter), box-shadow var(--motion-feedback) var(--ease-enter);
 }
-.mono-press { transform-origin: center; }
+
+/* Press the painted surface only. Labels, icons and hit targets never scale. */
+.mono-press {
+  position: relative;
+  isolation: isolate;
+  --press-bg: transparent;
+  --press-shadow: none;
+}
+.mono-press::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: -1;
+  background-color: var(--press-bg);
+  box-shadow: var(--press-shadow);
+  transition: scale var(--motion-feedback) var(--ease-enter),
+    background-color var(--button-fade, var(--motion-feedback)) var(--ease-enter),
+    box-shadow var(--motion-feedback) var(--ease-enter);
+}
+.mono-primary { --press-bg: var(--primary); --press-shadow: inset 0 0 0 1px rgb(128 128 128/.25); }
+.mono-press:is(.mono-secondary,.mono-danger,.glass) {
+  background: transparent;
+  box-shadow: none;
+  --press-bg: var(--glass);
+  --press-shadow: inset 0 0 0 1px var(--line);
+}
+.mono-press.mono-outline { box-shadow: none; --press-shadow: inset 0 0 0 1px var(--line); }
+@media (hover:hover) and (pointer:fine) {
+  .mono-primary:where(:not(:disabled,[aria-disabled="true"],[data-disabled])):hover { --press-bg:var(--primary-hover); }
+  .mono-press:is(.mono-icon,.mono-secondary,.glass):not(:disabled,[aria-disabled="true"],[data-disabled]):hover { --press-bg:var(--glass-hover); }
+  .mono-press.mono-danger:hover:not(:disabled,[data-disabled],[aria-disabled="true"]) { --press-bg:color-mix(in srgb,var(--destructive) 10%,transparent); }
+  .mono-press.mono-outline:not(:disabled,[aria-disabled="true"],[data-disabled]):hover { --press-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line),var(--foreground) 16%); }
+}
+
+
+.mono-press:where(:not(.mono-primary,.mono-secondary,.mono-danger,.mono-ghost,.mono-outline,.mono-pill,.mono-trigger,.glass)):active:not(:disabled,[data-disabled],[aria-disabled="true"]) { --press-bg: var(--glass-hover); }
 .mono-press.mono-fade { --button-fade: var(--motion-button-fade); }
 .mono-outline {
   background-color: transparent;
@@ -234,20 +273,21 @@ svg[data-component="Octicon"] {
   .mono-outline:not(:focus-visible) { outline: 1px solid ButtonText; outline-offset: -1px; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .mono-outline:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  .mono-outline:not(.mono-press):hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line), var(--foreground) 16%);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mono-press:active:not(.mono-trigger, :disabled, [data-disabled], [aria-disabled="true"]) { scale: .98; }
+  .mono-press:active:not(.mono-trigger, :disabled, [data-disabled], [aria-disabled="true"])::after, .mono-ghost:active:not(:disabled,[data-disabled],[aria-disabled="true"])::before { scale: .98; }
 }
 .mono-pill {
   border-radius: var(--corner-pill);
   min-inline-size: max-content;
 }
 .mono-pill:is([aria-selected="true"], [aria-current="page"], [aria-pressed="true"], [data-active]) {
-  background-color: var(--glass-hover);
-  box-shadow: inset 0 0 0 1px var(--line);
+  --press-bg: var(--glass-hover);
+  --press-shadow: inset 0 0 0 1px var(--line);
+  &:not(.mono-press) { background: var(--press-bg); box-shadow: var(--press-shadow); }
   @media (forced-colors: active) { text-decoration: underline; text-underline-offset: 3px; }
 }
 
@@ -306,7 +346,7 @@ svg[data-component="Octicon"] {
   border-radius: inherit;
   background: var(--glass-hover);
   opacity: 0;
-  transition: opacity var(--button-fade, var(--motion-feedback)) var(--ease-enter);
+  transition: opacity var(--button-fade, var(--motion-feedback)) var(--ease-enter), scale var(--motion-feedback) var(--ease-enter);
 }
 @media (hover: hover) and (pointer: fine) {
   .mono-ghost:not(:disabled,[aria-disabled="true"],[data-disabled]):hover::before,
@@ -455,12 +495,12 @@ tr.mono-row > :last-child {
 }
 @media (hover: hover) and (pointer: fine) {
   .mono-option:not([data-disabled], [aria-disabled="true"], :disabled):hover,
-  .mono-row:not(tr):is(a[href], button, [data-interactive="true"]):not(:disabled, [aria-disabled="true"], [data-disabled]):hover {
+  .mono-row:not(tr,.mono-press):is(a[href], button, [data-interactive="true"]):not(:disabled, [aria-disabled="true"], [data-disabled]):hover {
     background-color: var(--dropdown-hover, var(--glass-hover));
   }
 }
 .mono-option:not([data-disabled], [aria-disabled="true"], :disabled):is([data-highlighted], :focus-visible, :active),
-.mono-row:not(tr):not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has(:focus-visible)) {
+.mono-row:not(tr,.mono-press):not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has(:focus-visible)) {
   background-color: var(--dropdown-hover, var(--glass-hover));
 }
 
@@ -553,6 +593,10 @@ input.mono-native:enabled::file-selector-button { cursor: pointer; }
 
 /* Separate the rounded highlight from any straight separators. */
 .mono-table { border-collapse: separate; border-spacing: 0 6px; }
+@media (hover:hover) and (pointer:fine) {
+  .mono-press.mono-row:not(:disabled,[aria-disabled="true"],[data-disabled]):hover { --press-bg: var(--glass-hover); }
+}
+.mono-row.mono-press:is(:focus-visible,:active) { --press-bg: var(--glass-hover); }
 .mono-list { display: grid; row-gap: 2px; }
 tr.mono-row, tr.mono-row > *, .mono-row:not(tr) {
   border: 0;

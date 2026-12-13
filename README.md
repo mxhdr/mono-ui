@@ -82,4 +82,15 @@ export function Preferences() {
 }
 ```
 
-See [the public exports](assets/index.ts) and [component notes](references/components.md) for the other controls.
+Version 0.2.0 exports 45 React components, including composition primitives.
+
+| Purpose | Components |
+| --- | --- |
+| Actions and navigation | Button, PillLink, Breadcrumbs, Pagination, Tabs, Menu |
+| Fields and selection | Input, TextField, Textarea, PasswordField, Checkbox, Radio, Switch, Slider, Select, DatePicker, TimePicker |
+| Overlays | Dropdown, Dialog, DialogSurface, DialogClose, DialogDescription, Drawer, Tooltip, Popover |
+| Content and data | Panel, Separator, Avatar, Media, Table, TableRow, SelectableList, ReorderList, LineChart |
+| Feedback | Alert, Toast, Badge, Status, Progress, Spinner, Skeleton, EmptyState |
+| Motion and disclosure | Disclosure, Collapse, PageFade |
+
+Follow the [public exports](assets/index.ts) to the prop types. Use `buttonVariants` for links that need button styling. See [press motion](docs/press-motion.md) for how the surface shrinks while labels stay still.

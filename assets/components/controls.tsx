@@ -1,6 +1,7 @@
 "use client";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import { Input } from "./basics";
 import { cn } from "./utils";
 
 type ChoiceProps = Omit<ComponentProps<"input">, "type" | "role">;
@@ -40,14 +41,7 @@ export function TextField({
       <label className="w-fit" htmlFor={id ?? uid}>
         {label}
       </label>
-      <input
-        {...props}
-        id={id ?? uid}
-        className={cn(
-          "mono-field glass min-h-10 min-w-0 px-4 text-sm",
-          className,
-        )}
-      />
+      <Input {...props} id={id ?? uid} className={className} />
     </div>
   );
 }

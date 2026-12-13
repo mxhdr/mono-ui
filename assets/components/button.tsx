@@ -8,11 +8,11 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground focus-visible:outline-primary-foreground shadow-[inset_0_0_0_1px_rgb(128_128_128/0.25)] mono-enabled:hover:bg-(--primary-hover)",
-        secondary: "glass mono-fade text-foreground mono-enabled:hover:bg-(--glass-hover)",
+        default: "mono-primary text-primary-foreground focus-visible:outline-primary-foreground",
+        secondary: "mono-secondary mono-fade text-foreground",
         outline: "mono-outline text-foreground",
         ghost: "mono-ghost mono-fade text-muted-foreground mono-enabled:hover:text-foreground",
-        destructive: "glass mono-fade text-destructive mono-enabled:hover:bg-destructive/10",
+        destructive: "mono-danger mono-fade text-destructive",
         link: "min-h-0! p-0! text-foreground underline underline-offset-4",
       },
       size: {
