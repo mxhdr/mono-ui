@@ -359,8 +359,7 @@ input.mono-native:enabled::file-selector-button { cursor: pointer; }
 /* Separate the rounded highlight from any straight separators. */
 .mono-table { border-collapse: separate; border-spacing: 0 6px; }
 .mono-list { display: grid; row-gap: 2px; }
-.mono-button-list { display: grid; row-gap: 8px; }
-tr.mono-row, tr.mono-row > *, .mono-row:not(tr, .mono-outline) {
+tr.mono-row, tr.mono-row > *, .mono-row:not(tr) {
   border: 0;
   background-image: none;
   box-shadow: none;
