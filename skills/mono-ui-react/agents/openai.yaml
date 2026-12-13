@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mono UI React"
+  short_description: "Build with the Mono UI React component library"
+  default_prompt: "Use $mono-ui-react to build this interface with the existing Mono UI components."

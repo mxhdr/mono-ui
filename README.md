@@ -62,6 +62,8 @@ It can flag a hardcoded color or an empty link. It can't tell whether a person c
 
 ## React component library
 
+For AI agents, see the [Mono UI React skill](skills/mono-ui-react/SKILL.md). Install the `skills/mono-ui-react` folder in your agent’s skills directory or link the guide from your project instructions. The original `mono-ui` design skill remains available separately.
+
 The [assets folder](assets) is a private React 19 and Tailwind 4 source package. From your app, run `npm install ./path/to/mono-ui/assets`. Use a bundler that handles TypeScript dependencies. In Next.js add `transpilePackages: ["@mxhdr/mono-ui"]`. Import `@mxhdr/mono-ui/theme.css` once in the app entry. It includes Tailwind and global base styles. Add the `dark` class to the root for dark mode and load Manrope in the app.
 
 ```tsx
