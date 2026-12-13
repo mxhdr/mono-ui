@@ -31,8 +31,8 @@ For implementation, adapt `assets/theme.css` and the relevant examples in `asset
 
 ## Interaction defaults
 
-- Use the shared motion tokens. Press the whole button to 98% and ease back. Soften solid primary fills slightly on hover without reversing contrast. Fade glass and ghost button colors over 200ms in both directions. Keep other hover, press and focus transitions at 150ms. Avoid bounce and overshoot.
-- Animate opening and closing from the current position, even during rapid reversals. Keep surrounding content stable. Respect reduced motion.
+- Use the shared motion tokens. Press ordinary buttons to 98% and ease back. Keep popup triggers stationary and use tonal feedback. Soften solid primary fills slightly on hover without reversing contrast. Fade glass and ghost button colors over 200ms in both directions. Keep other hover, press and focus transitions at 150ms. Avoid bounce and overshoot.
+- Animate opening and closing from the current position, even during rapid reversals. Keep toggles stationary as details open below them. Respect reduced motion.
 - Fade dialogs and backdrops together in place. Keep the entire dialog intact until invisible. See the dialog recipe in `references/components.md`.
 - Use semantic headings, links for navigation and buttons for actions. Give controls accessible names and keep keyboard order consistent with the reading order.
 - Keep keyboard focus visible. Keep selected and expanded states clear as hover and focus move elsewhere. Reserve press and pointer cues for real actions.

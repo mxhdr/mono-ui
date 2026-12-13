@@ -15,9 +15,11 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 
 ## Fields and menus
 
-- Give fields a clear label. Use `glass mono-field` on the input or its wrapper. Transition the existing 1px inset stroke on focus. Use `--control-stroke` for focused fields and expanded triggers. Remove competing rings only when visible keyboard focus remains. Use 14px hints and 16px editable text on touch devices.
-- Use `mono-native` for date, number, time and file fields. Keep native affordances, readable autofill and theme-appropriate color schemes.
-- Use a native select or accessible equivalent for a dropdown choice and a menu for actions. For custom controls, apply `mono-field mono-trigger glass mono-press` to the trigger. Tie the active stroke to expansion. After selection or dismissal the stroke returns to idle even if the trigger regains focus.
+- Give fields a clear label. Use `mono-field-group` for an 8px gap between a stacked label and its control. Reserve space for validation feedback when it would shift nearby controls. Use `glass mono-field` on the input or its wrapper. Transition the existing 1px inset stroke on focus. Use `--control-stroke` for focused fields and expanded triggers. Remove competing rings only when visible keyboard focus remains. Use 14px hints and 16px editable text on touch devices.
+- Style native radio buttons and checkboxes with `mono-choice`. Use a solid dot or check for selection and keep the entire label clickable.
+- For sliders, place a native range input followed by `<i aria-hidden="true" />` inside `mono-range` and set `--progress` to the normalized percentage. Keep the value and step immediate. Ease the fill and thumb together over 65ms.
+- Use `mono-native` for date, number, time and file fields. Keep native affordances, readable autofill and theme-appropriate color schemes. When the picker itself needs styling, use an accessible calendar or time selector in the same floating surface as menus. Support keyboard selection, dismissal and focus return.
+- Use a native select or accessible equivalent for a dropdown choice and a menu for actions. For custom controls, apply `mono-field mono-trigger glass` to the trigger. Keep the label and scale fixed through repeated clicks. Tie the active stroke to expansion. After selection or dismissal the stroke returns to idle even if the trigger regains focus.
 - Use `glass-overlay mono-menu mono-popup rounded-card p-1` and `mono-option rounded-inner`. Reserve space for checkmarks. Keep highlighted, selected and disabled states distinct. Context menus follow the same styling and need a visible alternative on touch.
 - Anchor menus to a stable box. Keep the positioner separate from the animated surface. Fade with 4px vertical travel toward the trigger on exit and reverse on entry. Avoid horizontal motion and zoom. Keep menus within the viewport.
 
@@ -26,13 +28,13 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 - Use `mono-table` and `mono-row` with a starting row height of 44px and 6px vertical gaps. Let rows grow when content wraps. Fade the rounded highlight evenly in both directions. Keep headers muted at 12px, cells padded 12px horizontally and numeric columns end-aligned with `mono-number`. Paint one continuous highlight across cells. Keep dividers clear of rounded corners.
 - Use `mono-list` for compact lists with 2px gaps. Keep selectable rows borderless even when each row is a button. Use a subtle hover fill within each row and a checkmark or similar cue for selection. Keep noninteractive items still. A faint table highlight can help readers follow values across columns.
 - If secondary columns crowd a narrow screen, consider expandable details. Keep any horizontal scrolling inside the table region.
-- For inline expansion use `assets/components/disclosure.tsx` or equivalent. Keep the panel mounted while height, opacity and chevron animate together over 200ms. Clip the inner wrapper and put padding inside it so closed details take no space. Keep collapsed content out of the tab order.
+- For inline expansion use `assets/components/disclosure.tsx` or equivalent. Keep the panel mounted while height, opacity and chevron animate together over 200ms. Clip the inner wrapper and put padding inside it so closed details take no space. Keep collapsed content out of the tab order. Anchor the trigger at the top of its region. In a bounded container, scroll excess content inside the padding. Avoid centering the growing group.
 - Use `mono-expandable` with stable column widths. Animate inside a cell or a full-width detail region. Keep adjacent values aligned as the following rows move.
 
 ## Motion and overlays
 
 - Use one transition per surface. Keep the element mounted through exit and allow it to reverse immediately. Avoid competing library animations. Map the primitive's open and close states to the theme selectors.
-- Use `mono-collapse` for an in-flow panel and `mono-drawer` for an overlay. Animate width or slide from the appropriate edge over 220ms. Keep panel contents from rewrapping during motion.
+- Use `mono-collapse` for an in-flow panel and `mono-drawer` for an overlay. Match the drawer’s `data-edge` (left, right, top or bottom) to its anchored edge. Animate width or slide from that edge over 220ms. Keep panel contents from rewrapping during motion.
 - Use `mono-page` for a 150ms fade on incoming content. Keep persistent controls stationary. Avoid replaying the entrance on ordinary updates.
 - Outside press and Escape dismiss the top eligible layer. Prevent click-through and accidental loss of edits. Return focus to a useful control. Avoid scroll jumps or leftover backdrops. Restore the previous reading position on return.
 - For reordering, use `mono-handle` and `mono-drop` with visible insertion lines. Follow the pointer directly and animate displaced items with `mono-reorder`. Support cancellation and a keyboard alternative.

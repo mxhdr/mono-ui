@@ -84,6 +84,7 @@
   --scroll-thumb: #878787;
   --scroll-hover: #666666;
   --motion-feedback: 150ms;
+  --motion-slider: 65ms;
   --motion-button-fade: 200ms;
   --motion-page: 150ms;
   --motion-dialog: 160ms;
@@ -240,6 +241,79 @@ svg[data-component="Octicon"] {
   box-shadow: inset 0 0 0 1px var(--line);
   @media (forced-colors: active) { text-decoration: underline; text-underline-offset: 3px; }
 }
+
+.mono-field-group { display: grid; gap: 8px; min-inline-size: 0; }
+.mono-trigger { transition: background-color var(--motion-feedback) var(--ease-enter), box-shadow var(--motion-feedback) var(--ease-enter); }
+.mono-trigger:active:not(:disabled, [aria-disabled="true"], [data-disabled]) { background-color: var(--glass-hover); }
+
+@media (forced-colors: none) {
+  input.mono-choice {
+    appearance: none;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: var(--glass);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 36%, transparent);
+    transition: background-color var(--motion-feedback), box-shadow var(--motion-feedback);
+  }
+  input.mono-choice[type="radio"] { border-radius: 50%; }
+  input.mono-choice:focus-visible { outline-offset: 3px; }
+  input.mono-choice:checked, input.mono-choice[type="checkbox"]:indeterminate {
+    background: var(--primary);
+    box-shadow: none;
+  }
+  input.mono-choice::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-foreground);
+    scale: 0;
+    transition: scale var(--motion-feedback) var(--ease-enter);
+  }
+  input.mono-choice[type="checkbox"]::before {
+    width: 11px;
+    height: 9px;
+    border-radius: 0;
+    clip-path: polygon(0 48%, 13% 32%, 38% 60%, 86% 0, 100% 14%, 38% 94%);
+  }
+  input.mono-choice[type="checkbox"]:indeterminate::before { clip-path: inset(40% 0); }
+  input.mono-choice:checked::before, input.mono-choice[type="checkbox"]:indeterminate::before { scale: 1; }
+  @media (hover: hover) {
+    input.mono-choice:enabled:hover { box-shadow: inset 0 0 0 1px var(--muted-foreground); }
+  }
+}
+
+/* The native input owns the value. Only its presentation interpolates. */
+.mono-range { position: relative; display: grid; align-items: center; min-height: 32px; margin-inline: 8px; }
+.mono-range input { width: 100%; margin: 0; cursor: pointer; }
+@media (forced-colors: none) {
+  .mono-range input { position: absolute; inset: 0 -8px; width: calc(100% + 16px); height: 100%; opacity: 0; z-index: 1; }
+  .mono-range:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--radius); }
+  .mono-range::before, .mono-range::after { content: ""; grid-area: 1 / 1; border-radius: 99px; }
+  .mono-range::before { height: 5px; background: var(--input); }
+  .mono-range::after {
+    height: 5px;
+    width: var(--progress);
+    background: var(--foreground);
+    transition: width var(--motion-slider) var(--ease-enter);
+  }
+  .mono-range > i {
+    position: absolute;
+    inset-inline-start: var(--progress);
+    translate: -50% 0;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--foreground);
+    transition: inset-inline-start var(--motion-slider) var(--ease-enter);
+  }
+  .mono-range:dir(rtl) > i { translate: 50% 0; }
+}
+@media (pointer: coarse) { .mono-range { min-height: 44px; } }
 .mono-field {
   border: 0;
   box-shadow: inset 0 0 0 1px var(--line);
@@ -395,6 +469,9 @@ tr.mono-row { background-color: transparent; }
     .mono-modal, .mono-scrim { opacity: 0; }
   }
   .mono-drawer { --mono-x: -100%; --mono-duration: var(--motion-panel); }
+  .mono-drawer[data-edge="right"] { --mono-x: 100%; }
+  .mono-drawer[data-edge="top"] { --mono-x: 0px; --mono-y: -100%; }
+  .mono-drawer[data-edge="bottom"] { --mono-x: 0px; --mono-y: 100%; }
   :is(.mono-popup, .mono-drawer) {
     transition-property: opacity, scale, translate;
     transition-duration: var(--mono-duration, var(--motion-popup));
