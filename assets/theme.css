@@ -90,7 +90,8 @@
   --scroll-thumb: #878787;
   --scroll-hover: #666666;
   --motion-feedback: 150ms;
-  --motion-tab: 200ms;
+  --motion-tab: 320ms;
+  --ease-tab: cubic-bezier(.3, 0, .2, 1);
   --motion-button-fade: 200ms;
   --motion-page: 150ms;
   --motion-dialog: 160ms;
@@ -257,13 +258,12 @@ svg[data-component="Octicon"] {
 .mono-press.mono-outline { box-shadow: none; --press-shadow: inset 0 0 0 1px var(--line); }
 @media (hover:hover) and (pointer:fine) {
   .mono-primary:where(:not(:disabled,[aria-disabled="true"],[data-disabled])):hover { --press-bg:var(--primary-hover); }
-  .mono-press:is(.mono-icon,.mono-secondary,.glass):not(:disabled,[aria-disabled="true"],[data-disabled]):hover { --press-bg:var(--glass-hover); }
+  .mono-press:is(.mono-secondary,.glass):not(:disabled,[aria-disabled="true"],[data-disabled]):hover { --press-bg:var(--glass-hover); }
   .mono-press.mono-danger:hover:not(:disabled,[data-disabled],[aria-disabled="true"]) { --press-bg:color-mix(in srgb,var(--destructive) 10%,transparent); }
   .mono-press.mono-outline:not(:disabled,[aria-disabled="true"],[data-disabled]):hover { --press-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line),var(--foreground) 16%); }
 }
 
 
-.mono-press:where(:not(.mono-primary,.mono-secondary,.mono-danger,.mono-ghost,.mono-outline,.mono-pill,.mono-trigger,.glass)):active:not(:disabled,[data-disabled],[aria-disabled="true"]) { --press-bg: var(--glass-hover); }
 .mono-press.mono-fade { --button-fade: var(--motion-button-fade); }
 .mono-outline {
   background-color: transparent;
@@ -278,16 +278,15 @@ svg[data-component="Octicon"] {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mono-press:active:not(.mono-trigger, :disabled, [data-disabled], [aria-disabled="true"])::after, .mono-ghost:active:not(:disabled,[data-disabled],[aria-disabled="true"])::before { scale: .98; }
+  .mono-press:active:not(.mono-trigger, :disabled, [data-disabled], [aria-disabled="true"])::after, .mono-press:active:not(.mono-trigger, :disabled,[data-disabled],[aria-disabled="true"])::before { scale: .98; }
 }
 .mono-pill {
   border-radius: var(--corner-pill);
   min-inline-size: max-content;
 }
 .mono-pill:is([aria-selected="true"], [aria-current="page"], [aria-pressed="true"], [data-active]) {
-  --press-bg: var(--glass-hover);
   --press-shadow: inset 0 0 0 1px var(--line);
-  &:not(.mono-press) { background: var(--press-bg); box-shadow: var(--press-shadow); }
+  &:not(.mono-press) { background: var(--glass-hover); box-shadow: var(--press-shadow); }
   @media (forced-colors: active) { text-decoration: underline; text-underline-offset: 3px; }
 }
 
@@ -324,7 +323,7 @@ svg[data-component="Octicon"] {
   box-shadow: inset 0 0 0 1px var(--line);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mono-tab-thumb { transition: transform var(--motion-tab) var(--ease-enter), width var(--motion-tab) var(--ease-enter); }
+  .mono-tab-thumb { transition: transform var(--motion-tab) var(--ease-tab), width var(--motion-tab) var(--ease-tab); }
 }
 @media (hover: hover) and (pointer: fine) {
   .mono-tabs [role="tab"][aria-selected="false"]:enabled:hover { color: var(--foreground); }
@@ -332,29 +331,44 @@ svg[data-component="Octicon"] {
 @media (forced-colors: active) {
   .mono-tab-thumb { outline: 1px solid Highlight; outline-offset: -1px; }
 }
-/* One persistent highlight per target. Keep hit testing on the control. */
-:is(.mono-ghost, .mono-tabs [role="tab"], tr.mono-row > *) {
+/* Transparent controls keep one painted hover layer. Only its opacity changes. */
+:where(.mono-press, .mono-trigger, .mono-ghost, .mono-icon, .mono-pill, .mono-option, .mono-highlight,
+  .mono-tabs [role="tab"], tr.mono-row > *, .mono-row:not(tr),
+  .mono-picker .rdp-root button, .mono-clock-list label) {
   position: relative;
   isolation: isolate;
-}
-:is(.mono-ghost, .mono-tabs [role="tab"], tr.mono-row > *)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--glass-hover);
-  opacity: 0;
-  transition: opacity var(--button-fade, var(--motion-feedback)) var(--ease-enter), scale var(--motion-feedback) var(--ease-enter);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--dropdown-hover, var(--glass-hover));
+    opacity: 0;
+    transition: opacity var(--button-fade, var(--motion-feedback)) var(--ease-enter),
+      scale var(--motion-feedback) var(--ease-enter);
+  }
 }
 @media (hover: hover) and (pointer: fine) {
-  .mono-ghost:not(:disabled,[aria-disabled="true"],[data-disabled]):hover::before,
+  :is(.mono-ghost, .mono-icon, .mono-pill, .mono-option, .mono-highlight,
+    .mono-row:is(a[href], button, [data-interactive="true"]),
+    .mono-picker .rdp-root button, .mono-clock-list label):not(:disabled,[aria-disabled="true"],[data-disabled]):hover::before,
   .mono-tabs [role="tab"][aria-selected="false"]:enabled:hover::before,
   tr.mono-row:not([aria-disabled="true"],[data-disabled]):hover > *::before { opacity: 1; }
 }
+.mono-press:not(.mono-primary,.mono-secondary,.mono-danger,.mono-outline,.mono-trigger,.glass,:disabled,[data-disabled],[aria-disabled="true"]):active::before,
+.mono-option:not([data-disabled], [aria-disabled="true"], :disabled):is([data-highlighted], :focus-visible, :active)::before,
+.mono-row:not(tr,[data-disabled],[aria-disabled="true"],:disabled):is(:focus-visible,:active,:has(:focus-visible))::before,
+.mono-pill.mono-press:is([aria-selected="true"], [aria-current="page"], [aria-pressed="true"], [data-active])::before,
 tr.mono-row:focus-within > *::before { opacity: 1; }
-.mono-tabs [role="tab"][aria-selected="true"]::before { transition: none; }
+
+/* Hold the destination while the indicator travels, then blend as it arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  .mono-tabs [role="tab"][aria-selected="true"]:hover::before {
+    transition: opacity calc(var(--motion-tab) * .55) ease-in-out calc(var(--motion-tab) * .45);
+  }
+}
 @media (pointer: coarse) { .mono-tabs [role="tab"] { min-height: 44px; } }
 
 @media (forced-colors: none) {
@@ -391,7 +405,7 @@ tr.mono-row:focus-within > *::before { opacity: 1; }
 }
 
 .mono-field-group { display: grid; gap: 8px; min-inline-size: 0; }
-.mono-trigger:active:not(:disabled, [aria-disabled="true"], [data-disabled]) { background-color: var(--glass-hover); }
+.mono-trigger:active:not(:disabled, [aria-disabled="true"], [data-disabled])::before { opacity: 1; }
 
 @media (forced-colors: none) {
   input.mono-choice {
@@ -493,23 +507,13 @@ tr.mono-row > :last-child {
   border-start-end-radius: var(--radius);
   border-end-end-radius: var(--radius);
 }
-@media (hover: hover) and (pointer: fine) {
-  .mono-option:not([data-disabled], [aria-disabled="true"], :disabled):hover,
-  .mono-row:not(tr,.mono-press):is(a[href], button, [data-interactive="true"]):not(:disabled, [aria-disabled="true"], [data-disabled]):hover {
-    background-color: var(--dropdown-hover, var(--glass-hover));
-  }
-}
-.mono-option:not([data-disabled], [aria-disabled="true"], :disabled):is([data-highlighted], :focus-visible, :active),
-.mono-row:not(tr,.mono-press):not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has(:focus-visible)) {
-  background-color: var(--dropdown-hover, var(--glass-hover));
-}
 
 :is(.mono-press, .mono-field, .mono-option, .mono-row, .mono-native, button, input, textarea, select):is(:disabled, [aria-disabled="true"], [data-disabled]) {
   cursor: not-allowed;
   opacity: var(--disabled-opacity);
 }
 @media (pointer: coarse) {
-  .mono-press, .mono-option { -webkit-tap-highlight-color: transparent; }
+  .mono-press, .mono-trigger, .mono-option, .mono-tabs [role="tab"], .mono-picker button, .mono-clock-list label { -webkit-tap-highlight-color: transparent; }
   .mono-press:not(:disabled, [aria-disabled="true"], [data-disabled]):active { opacity: .8; }
 }
 .mono-cluster { display: inline-flex; align-items: center; gap: 8px; min-inline-size: 0; }
@@ -593,10 +597,6 @@ input.mono-native:enabled::file-selector-button { cursor: pointer; }
 
 /* Separate the rounded highlight from any straight separators. */
 .mono-table { border-collapse: separate; border-spacing: 0 6px; }
-@media (hover:hover) and (pointer:fine) {
-  .mono-press.mono-row:not(:disabled,[aria-disabled="true"],[data-disabled]):hover { --press-bg: var(--glass-hover); }
-}
-.mono-row.mono-press:is(:focus-visible,:active) { --press-bg: var(--glass-hover); }
 .mono-list { display: grid; row-gap: 2px; }
 tr.mono-row, tr.mono-row > *, .mono-row:not(tr) {
   border: 0;

@@ -95,7 +95,7 @@ export function DatePicker({
               <div className="mono-picker-actions">
                 <button
                   type="button"
-                  className="mono-picker-clear mono-press"
+                  className="mono-picker-clear mono-press mono-ghost mono-fade"
                   onClick={() => {
                     setDate(undefined);
                     setOpen(false);
@@ -236,7 +236,7 @@ export function TimePicker({
               </div>
               <div className="mono-picker-actions">
                 <Popover.Close
-                  className="mono-picker-clear"
+                  className="mono-picker-clear mono-press mono-ghost mono-fade"
                   onClick={() => setTime(undefined)}
                 >
                   Clear

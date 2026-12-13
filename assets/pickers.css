@@ -52,9 +52,7 @@
   place-items: center;
   margin: auto;
   border-radius: 999px;
-  transition:
-    background-color 150ms,
-    color 150ms;
+  transition: color var(--motion-feedback) var(--ease-enter);
   cursor: pointer;
 }
 .mono-picker .rdp-root button {
@@ -99,16 +97,28 @@
   outline-offset: -2px;
 }
 @media (hover: hover) {
-  .mono-picker .rdp-root button:hover,
-  .mono-clock-list label:hover,
+  .mono-picker .rdp-root button:where(:hover),
+  .mono-clock-list label:where(:hover),
   .mono-picker-clear:hover {
-    background: var(--glass-hover);
     color: var(--foreground);
   }
 }
+.mono-picker .rdp-day button::after,
+.mono-clock-list label::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--primary);
+  opacity: 0;
+  transition: opacity var(--motion-feedback) var(--ease-enter);
+}
+.mono-picker .rdp-selected button::after,
+.mono-clock-list label:has(:checked)::after { opacity: 1; }
 .mono-picker .rdp-selected button,
 .mono-clock-list label:has(:checked) {
-  background: var(--primary);
   color: var(--primary-foreground);
   outline-color: var(--primary-foreground);
 }
