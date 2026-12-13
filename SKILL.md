@@ -15,7 +15,7 @@ description: "Design, build, polish or review web interfaces using restrained mo
 
 Follow the user's direction first, then the project's established design system, then these defaults. Keep existing tools and conventions. For a new project without a stack preference, use Next.js, TypeScript, Tailwind and shadcn with Base UI.
 
-For implementation, adapt `assets/theme.css` and the relevant examples in `assets/components/` to the project's stack. Treat sizes and spacing as starting points. Read the matching sections of `references/components.md` for component behavior. For critique, use `references/slop.md` and explain the most useful changes. Only edit when requested.
+For React, the optional source package in `assets/index.ts` exports the shared controls. For implementation, adapt `assets/theme.css` and the relevant examples in `assets/components/` to the project's stack. Treat sizes and spacing as starting points. Read the matching sections of `references/components.md` for component behavior. For critique, use `references/slop.md` and explain the most useful changes. Only edit when requested.
 
 ## Visual defaults
 

@@ -1,7 +1,7 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { SyncIcon } from "@primer/octicons-react";
-import { cn } from "@/lib/utils";
+import { cn } from "./utils";
 
 export const buttonVariants = cva(
   "relative inline-flex max-w-full min-w-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-normal text-center rounded-full text-[13px] font-medium leading-5 mono-press [&_svg]:block [&_svg]:shrink-0",
@@ -11,7 +11,7 @@ export const buttonVariants = cva(
         default: "bg-primary text-primary-foreground focus-visible:outline-primary-foreground shadow-[inset_0_0_0_1px_rgb(128_128_128/0.25)] mono-enabled:hover:bg-(--primary-hover)",
         secondary: "glass mono-fade text-foreground mono-enabled:hover:bg-(--glass-hover)",
         outline: "mono-outline text-foreground",
-        ghost: "mono-fade text-muted-foreground mono-enabled:hover:bg-(--glass-hover) mono-enabled:hover:text-foreground",
+        ghost: "mono-ghost mono-fade text-muted-foreground mono-enabled:hover:text-foreground",
         destructive: "glass mono-fade text-destructive mono-enabled:hover:bg-destructive/10",
         link: "min-h-0! p-0! text-foreground underline underline-offset-4",
       },

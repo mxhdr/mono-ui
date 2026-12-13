@@ -50,7 +50,7 @@ To update a personal installation, run `git -C "$HOME/.agents/skills/mono-ui" pu
 
 ## What's in the repo
 
-[SKILL.md](SKILL.md) is the entry point. The [component notes](references/components.md) cover interaction states and implementation details. The [theme](assets/theme.css) uses Tailwind v4, and the [React examples](assets/components) assume a Next.js project with shadcn and Base UI. In an existing project, Codex adapts the rules to the tools already there.
+[SKILL.md](SKILL.md) is the entry point. The [component notes](references/components.md) cover interaction states and implementation details. The [theme](assets/theme.css) uses Tailwind v4, and the [React components](assets/components) use Base UI. In an existing project, Codex adapts the rules to the tools already there.
 
 There's also a small source check. Run it from your project with Node 22.18+ and replace `src` with the directories you want to check.
 
@@ -59,3 +59,25 @@ node "$HOME/.agents/skills/mono-ui/scripts/audit.ts" src
 ```
 
 It can flag a hardcoded color or an empty link. It can't tell whether a person can find the next step. That's why the skill also asks for a browser check.
+
+## React component library
+
+The [assets folder](assets) is a private React 19 and Tailwind 4 source package. From your app, run `npm install ./path/to/mono-ui/assets`. Use a bundler that handles TypeScript dependencies. In Next.js add `transpilePackages: ["@mxhdr/mono-ui"]`. Import `@mxhdr/mono-ui/theme.css` once in the app entry. It includes Tailwind and global base styles. Add the `dark` class to the root for dark mode and load Manrope in the app.
+
+```tsx
+import { Button, Switch, TextField } from "@mxhdr/mono-ui";
+
+export function Preferences() {
+  return (
+    <form className="grid gap-4">
+      <TextField label="Display name" name="displayName" />
+      <label className="flex items-center gap-2">
+        <Switch name="sync" defaultChecked /> Sync automatically
+      </label>
+      <Button type="submit">Save</Button>
+    </form>
+  );
+}
+```
+
+See [the public exports](assets/index.ts) and [component notes](references/components.md) for the other controls.

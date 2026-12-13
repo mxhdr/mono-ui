@@ -5,7 +5,7 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 ## Controls and icons
 
 - Keep primary buttons light in dark mode and dark in light mode. Use `--primary-hover` for a small shift toward the background and keep the label color unchanged.
-- Pair `mono-fade` with `mono-press` on glass and ghost buttons for a 200ms fill and label fade. Keep ghost buttons borderless.
+- Pair `mono-fade` with `mono-press` on glass and ghost buttons for a 200ms fill and label fade. Keep ghost buttons borderless. For transparent hover targets, fade one persistent, pointer-transparent highlight layer. Avoid a second background transition on the same surface.
 - If a standalone text-only button could pass for a label, use the `outline` variant (`mono-outline` with `mono-press`). Keep a muted 1px inset stroke visible at rest. On hover, ease only the stroke color. Keep keyboard focus distinct and leave inline links unboxed.
 - Use `mono-press` once on the whole control. Keep label weight, padding and icon size constant across states. Center icon and label with `mono-cluster`, an 8px gap and 20px line height.
 - In React, prefer `@primer/octicons-react` with opaque currentColor. Choose the native 16px or 24px drawing. Preserve filled paths without extra strokes. Fade the whole SVG together. Check joins at 100% zoom and avoid fractional placement or persistent scaling.
@@ -15,8 +15,8 @@ Consult a recipe only after deciding the interface needs that component. Its pla
 
 ## Fields and menus
 
-- Give fields a clear label. Use `mono-field-group` for an 8px gap between a stacked label and its control. Reserve space for validation feedback when it would shift nearby controls. Use `glass mono-field` on the input or its wrapper. Transition the existing 1px inset stroke on focus. Use `--control-stroke` for focused fields and expanded triggers. Remove competing rings only when visible keyboard focus remains. Use 14px hints and 16px editable text on touch devices.
-- Style native radio buttons and checkboxes with `mono-choice`. Use a solid dot or check for selection and keep the entire label clickable.
+- Give fields a clear label. Link it by ID so blank space around the label does not refocus the field. Use `mono-field-group` for an 8px gap between a stacked label and its control. Reserve space for validation feedback when it would shift nearby controls. Use `glass mono-field` on the input or its wrapper. Transition the existing 1px inset stroke on focus. Use `--control-stroke` for focused fields and expanded triggers. Remove competing rings only when visible keyboard focus remains. Use 14px hints and 16px editable text on touch devices.
+- Use `mono-switch` for immediate on/off settings. Style native radio buttons and checkboxes with `mono-choice`. Use a solid dot or check for selection and keep the entire label clickable.
 - For sliders, place a native range input followed by `<i aria-hidden="true" />` inside `mono-range` and set `--progress` to the normalized percentage. Keep the value and step immediate. Track the pointer directly without delaying the thumb or fill.
 - Use `mono-native` for date, number, time and file fields. Keep native affordances, readable autofill and theme-appropriate color schemes. When the picker itself needs styling, use an accessible calendar or time selector in the same floating surface as menus. Support keyboard selection, dismissal and focus return.
 - Use a native select or accessible equivalent for a dropdown choice and a menu for actions. For custom controls, apply `mono-field mono-trigger glass` to the trigger. Keep the label and scale fixed through repeated clicks. Tie the active stroke to expansion. After selection or dismissal the stroke returns to idle even if the trigger regains focus.

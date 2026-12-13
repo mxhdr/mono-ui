@@ -1,6 +1,7 @@
 /* Mono UI tokens for Tailwind v4 + shadcn. Merge into app/globals.css and keep the existing shadcn imports.
    Dark is the default: use next-themes with attribute="class" defaultTheme="dark" enableSystem={false}. */
 @import "tailwindcss";
+@source "./components";
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -177,7 +178,7 @@
       :where(html, .mono-scroll, .mono-menu) { scrollbar-width: thin; }
       @supports selector(::-webkit-scrollbar-thumb) {
         :where(html, .mono-scroll, .mono-menu) { scrollbar-color: auto; scrollbar-width: auto; }
-        :where(html, .mono-scroll, .mono-menu)::-webkit-scrollbar { width: 10px; height: 10px; }
+        :where(html, .mono-scroll, .mono-menu)::-webkit-scrollbar { width: 9px; height: 9px; }
         :where(html, .mono-scroll, .mono-menu)::-webkit-scrollbar-thumb {
           background: var(--scroll-thumb);
           background-clip: padding-box;
@@ -263,7 +264,8 @@ svg[data-component="Octicon"] {
   position: relative;
   border-radius: var(--corner-pill);
   color: var(--muted-foreground);
-  transition: color var(--motion-feedback), background-color var(--motion-feedback);
+  flex: 1; white-space: nowrap; font-size: 13px; font-weight: 500; padding: 7px 10px;
+  transition: color var(--motion-feedback);
 }
 .mono-tabs [role="tab"][aria-selected="true"] { color: var(--foreground); }
 .mono-tab-thumb {
@@ -283,11 +285,64 @@ svg[data-component="Octicon"] {
   .mono-tab-thumb { transition: transform var(--motion-tab) var(--ease-enter), width var(--motion-tab) var(--ease-enter); }
 }
 @media (hover: hover) and (pointer: fine) {
-  .mono-tabs [role="tab"][aria-selected="false"]:enabled:hover { background-color: var(--glass-hover); color: var(--foreground); }
+  .mono-tabs [role="tab"][aria-selected="false"]:enabled:hover { color: var(--foreground); }
 }
 @media (forced-colors: active) {
   .mono-tab-thumb { outline: 1px solid Highlight; outline-offset: -1px; }
 }
+/* One persistent highlight per target. Keep hit testing on the control. */
+:is(.mono-ghost, .mono-tabs [role="tab"], tr.mono-row > *) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.mono-ghost, .mono-tabs [role="tab"], tr.mono-row > *)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--glass-hover);
+  opacity: 0;
+  transition: opacity var(--button-fade, var(--motion-feedback)) var(--ease-enter);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mono-ghost:not(:disabled,[aria-disabled="true"],[data-disabled]):hover::before,
+  .mono-tabs [role="tab"][aria-selected="false"]:enabled:hover::before,
+  tr.mono-row:not([aria-disabled="true"],[data-disabled]):hover > *::before { opacity: 1; }
+}
+tr.mono-row:focus-within > *::before { opacity: 1; }
+.mono-tabs [role="tab"][aria-selected="true"]::before { transition: none; }
+@media (pointer: coarse) { .mono-tabs [role="tab"] { min-height: 44px; } }
+
+@media (forced-colors: none) {
+  .mono-switch {
+    appearance: none;
+    flex: none;
+    width: 40px;
+    height: 24px;
+    border-radius: var(--corner-pill);
+    padding: 3px;
+    background: var(--input);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: background-color var(--motion-feedback), box-shadow var(--motion-feedback);
+  }
+  .mono-switch::before {
+    content: "";
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: inherit;
+    background: var(--foreground);
+    transition: translate 180ms var(--ease-panel), background-color var(--motion-feedback);
+  }
+  .mono-switch:checked { background: var(--primary); }
+  .mono-switch:checked::before { translate: 16px 0; background: var(--primary-foreground); }
+  .mono-switch:checked:dir(rtl)::before { translate: -16px 0; }
+  .mono-switch:focus-visible { outline-offset: 3px; }
+  @media (hover:hover) { .mono-switch:enabled:hover { box-shadow: inset 0 0 0 1px var(--muted-foreground); } }
+}
+
 .mono-field-group { display: grid; gap: 8px; min-inline-size: 0; }
 .mono-trigger { transition: background-color var(--motion-feedback) var(--ease-enter), box-shadow var(--motion-feedback) var(--ease-enter); }
 .mono-trigger:active:not(:disabled, [aria-disabled="true"], [data-disabled]) { background-color: var(--glass-hover); }
@@ -383,7 +438,7 @@ svg[data-component="Octicon"] {
   .mono-field:focus-within { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 
-.mono-option, .mono-row:not(tr), tr.mono-row > * {
+.mono-option, .mono-row:not(tr) {
   transition: background-color var(--motion-feedback) var(--ease-enter);
 }
 .mono-option, .mono-row:not(tr) { border-radius: var(--radius); }
@@ -397,14 +452,12 @@ tr.mono-row > :last-child {
 }
 @media (hover: hover) and (pointer: fine) {
   .mono-option:not([data-disabled], [aria-disabled="true"], :disabled):hover,
-  .mono-row:not(tr):is(a[href], button, [data-interactive="true"]):not(:disabled, [aria-disabled="true"], [data-disabled]):hover,
-  tr.mono-row:not([aria-disabled="true"], [data-disabled]):hover > * {
+  .mono-row:not(tr):is(a[href], button, [data-interactive="true"]):not(:disabled, [aria-disabled="true"], [data-disabled]):hover {
     background-color: var(--dropdown-hover, var(--glass-hover));
   }
 }
 .mono-option:not([data-disabled], [aria-disabled="true"], :disabled):is([data-highlighted], :focus-visible, :active),
-.mono-row:not(tr):not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has(:focus-visible)),
-tr.mono-row:not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has(:focus-visible)) > * {
+.mono-row:not(tr):not([aria-disabled="true"], [data-disabled]):is(:focus-visible, :has(:focus-visible)) {
   background-color: var(--dropdown-hover, var(--glass-hover));
 }
 

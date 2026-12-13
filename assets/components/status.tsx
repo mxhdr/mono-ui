@@ -1,5 +1,5 @@
 import { AlertIcon, CheckCircleIcon, XCircleIcon } from "@primer/octicons-react";
-import { cn } from "@/lib/utils";
+import { cn } from "./utils";
 
 type Tone = "success" | "warning" | "danger";
 

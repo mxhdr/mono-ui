@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "./utils";
 
 /** A single link. The caller supplies its destination, current state and placement. */
 export function PillLink({ className, ...props }: ComponentProps<"a"> & { href: string }) {
